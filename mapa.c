@@ -242,14 +242,11 @@ void crearBanda(struct banda* banda){
         profesionesUsadas[indiceProfesion]=1;
         strcpy(nuevo->profesion, nombreProfesion[indiceProfesion]);
 
-        nuevo->saludMental= 50 + rand() % 51;
-        nuevo->saludFisica= 50 + rand() % 51;
-        nuevo->listaEmociones= NULL;
-        nuevo->siguiente= NULL;
-
         asignarEmociones(nuevo);
 
-
+        nuevo->saludMental= calcularSaludMental(nuevo);
+        nuevo->saludFisica= 50 + rand() % 51;
+        nuevo->siguiente= NULL;
 
         if(banda->integrantes==NULL){
             banda->integrantes= nuevo;
@@ -267,7 +264,7 @@ void crearBanda(struct banda* banda){
     printf("Banda creada con 3 integrantes:\n");
     struct persona* actual= banda->integrantes;
     while(actual != NULL){
-        printf(" - %s (Profesión: %s)\n", actual->nombre, actual->profesion);
+        printf(" - %s (Profesión: %s) | Salud mental: %d | Salud Fisica: %d\n", actual->nombre, actual->profesion, actual->saludMental, actual->saludFisica);
         printf("Emociones: ");
         mostrarEmociones(actual);
         printf("\n");
@@ -333,9 +330,14 @@ int calcularSaludMental(struct persona* persona){
         actual=actual->siguiente;
     }
     int bono=0;
-    if(persona->profesion=="Programador" || "Filosofo"||"Contador"||"Profesor"||"Ingeniero"){
+    if(strcmp(persona->profesion,"Programador")==0|| 
+       strcmp(persona->profesion,"Filosofo")==0||
+       strcmp(persona->profesion,"Contador")==0||
+       strcmp(persona->profesion,"Profesor")==0||
+       strcmp(persona->profesion,"Ingeniero")==0){
         bono=10;
-    }else if(persona->profesion=="Albañil"||"Carpintero"){
+    }else if(strcmp(persona->profesion,"Albañil")==0||
+             strcmp(persona->profesion,"Carpintero")==0){
         bono=-5;
     }
     int salud=60+bono+sumaPositivas-(sumaNegativas/2);
@@ -347,7 +349,6 @@ int calcularSaludMental(struct persona* persona){
     }
     return salud;
 }
-
 
 void mostrarEmociones(struct persona* persona){
     struct emocion* actual = persona->listaEmociones;
@@ -473,7 +474,9 @@ void asignarActores(struct mapa* mapa){
         return;
     }
     struct lugar* lugarActual=mapa->listaLugares;
+    int indice=0;
     while(lugarActual!=NULL){
+        if(indice!=mapa->posicionBanda){
         int cantidad= (rand()%100<65) ? 1:0;
         for(int k=0; k<cantidad; k++){
             struct actor* elegido =&catalogo[rand()%total];
@@ -483,8 +486,10 @@ void asignarActores(struct mapa* mapa){
             nuevo->dannoFisico=elegido->dannoFisico;
             nuevo->siguiente=lugarActual->listaDeActores;
             lugarActual->listaDeActores=nuevo;
+            }
         }    
         lugarActual=lugarActual->siguiente;
+        indice++;
     }
 }
 
@@ -616,15 +621,7 @@ void llegarAlLugar(struct mapa* mapa, struct banda* banda){
         return;
     }
     printf("Has llegado a %s\n", lugar->nombre);
-    struct actor* actorActual=lugar->listaDeActores;
-    if(actorActual==NULL){
-        printf("No hay actor presente en este lugar, relajado\n");
-    }else{
-        while(actorActual!=NULL){
-            printf("ATAQUE DEL ACTOR %s (Daño Mental: %d, Daño Fisico: %d)\n", actorActual->nombre, actorActual->dannoMental, actorActual->dannoFisico);
-            actorActual=actorActual->siguiente;
-        }
-    }
+    atacarPorActores(mapa,banda);
     struct proyecto* proyectoActual=lugar->listaDeProyectos;
 
     if (proyectoActual!=NULL){
@@ -699,5 +696,54 @@ void mostrarBienestarLugar(struct lugar* lugar){
     }
 }
 
+struct persona* integranteAlAzar(struct banda* banda){
+    int total= 0;
+    struct persona* actual=banda->integrantes;
+    while(actual!=NULL){
+        total=total+1;
+        actual=actual->siguiente;
+    }
+    if(total==0){
+        return NULL;
+    }
+    int elegido= rand()%total;
+    actual=banda->integrantes;
+    for(int i=0; i<elegido;i++){
+        actual=actual->siguiente;
+    }
+    return actual;
+}
+void atacarPorActores(struct mapa* mapa, struct banda* banda){
+    struct lugar* lugar= obtenerLugar(mapa, mapa->posicionBanda);
+    if(lugar==NULL){
+        return;
+    }
+    struct actor* actorActual=lugar->listaDeActores;
+    while(actorActual!=NULL){
+        struct persona* victima=integranteAlAzar(banda);
+        if(victima==NULL){
+            break;
+        }
+        victima->saludMental=victima->saludMental-actorActual->dannoMental;
+        victima->saludFisica=victima->saludFisica-actorActual->dannoFisico;
 
+        if(victima->saludMental<0){
+            victima->saludMental=0;
+        }
+        if(victima->saludFisica<0){
+            victima->saludFisica=0;
+        }
+        printf("¡Ataque! %s golpea a %s\n", actorActual->nombre, victima->nombre);
+        printf("Mental: %d | Fisica: %d\n", victima->saludMental, victima->saludFisica);
+        actorActual=actorActual->siguiente;
+    }
+    banda->saludFisicaBanda=0;
+    banda->saludMentalBanda=0;
+    struct persona* persona=banda->integrantes;
+    while(persona!=NULL){
+        banda->saludMentalBanda=banda->saludMentalBanda+persona->saludMental;
+        banda->saludFisicaBanda=banda->saludFisicaBanda+persona->saludFisica;
+        persona=persona->siguiente;
+    }
+}
 

@@ -132,6 +132,12 @@ void asignarEmociones(struct persona* persona);
 void mostrarEmociones(struct persona* persona);
 
 /**
+ * Funcion que se usa para calcular la salud mental en general.
+ */
+
+ int calcularSaludMental(struct persona* persona);
+
+/**
  * Lee el catalogo de actores para poder determinar el catalogo del mismo y usarse para asignar con una probabilidad en cada lugar. 
  */
 int leerCatalogoActores(struct actor catalogo[], int capacidad);
@@ -196,6 +202,14 @@ int calcularBienestarLugar(struct lugar* lugar);
  */
 void mostrarBienestarLugar(struct lugar* lugar);
 
+/**
+ * Funcion que se usa para colocar un integrante al azar para quitarle su debida vida por parte del actor. 
+ */
+struct persona* integranteAlAzar(struct banda* banda);
 
+/**
+ * Funcion que se usa para ataque del actor, para que le quite salud mental y fisica a uno de los integrantes. 
+ */
+void atacarPorActores(struct mapa* mapa, struct banda* banda);
 
 #endif // MAPA_H

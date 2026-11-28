@@ -47,6 +47,12 @@ srand(time(NULL));
 
     printf("\nPRUEBA: llegar al Lugar (lugar de la banda)\n");
     llegarAlLugar(&miMapa, &miBanda);
+    
+    printf("\nPRUEBA: ataque en otro lugar\n");
+    miMapa.posicionBanda = 0;
+    llegarAlLugar(&miMapa, &miBanda);
+    printf("Totales banda -> Mental: %d | Fisica: %d\n",
+       miBanda.saludMentalBanda, miBanda.saludFisicaBanda);
 
     printf("\nPRUEBA: bienestar\n");
     mostrarBienestarMundo(&miMapa);
@@ -55,7 +61,7 @@ srand(time(NULL));
     }
 
     //mostrarResumenMundo(&miMapa);
-    //mostrarActores(&miMapa);
+    mostrarActores(&miMapa);
     //mostrarProyectos(&miMapa);
     return 0;
 }
