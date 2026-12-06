@@ -135,3 +135,4 @@ static void jugar(struct mapa* mapa, struct banda* banda){
         }
     }
 }
+//UN SALUDO: att: Sander

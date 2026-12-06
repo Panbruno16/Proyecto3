@@ -298,9 +298,6 @@ void asignarEmociones(struct persona* persona){
         printf("No se encontraron emociones validas en el archivo emociones.txt\n");
         return;
     }
-    int emocionesAsignadas= 0;
-    int emocionesUsadas[5] = {0};
-
     for(int i=0; i <totalEmociones; i++){
         struct emocion* nueva= calloc(1, sizeof(struct emocion));
         strcpy(nueva->nombre, nombreEmocion[i]);
@@ -486,7 +483,7 @@ void asignarActores(struct mapa* mapa){
             nuevo->siguiente=lugarActual->listaDeActores;
             lugarActual->listaDeActores=nuevo;
             }
-        }
+        }    
         lugarActual=lugarActual->siguiente;
         indice++;
     }
@@ -500,13 +497,13 @@ void mostrarActores(struct mapa* mapa){
     struct lugar* lugarActual=mapa->listaLugares;
     int indice=0;
     while(lugarActual!=NULL){
-        struct actor* actual=lugarActual->listaDeActores;
-        if(actual!=NULL){
-            printf("lugar %d (%s)\n", indice, lugarActual->nombre);
-            while(actual!=NULL){
-                printf("   - %s (M:%d F:%d)\n",
-                       actual->nombre, actual->dannoMental, actual->dannoFisico);
-                actual=actual->siguiente;
+       struct actor* actual=lugarActual->listaDeActores;
+       if(actual!=NULL){
+        printf("lugar %d (%s)\n", indice, lugarActual->nombre);
+        while(actual!=NULL){
+            printf("   - %s (M:%d F:%d)\n",
+            actual->nombre, actual->dannoMental, actual->dannoFisico);
+            actual=actual->siguiente;
             }
         }else{
             printf("Lugar %d (%s)    - no tiene actor\n", indice, lugarActual->nombre);
@@ -532,20 +529,20 @@ int leerCatalogoProyectos(struct proyecto catalogo[], int capacidad){
         if(total>= capacidad){
             break;
         }
-        if(sscanf(linea,"%49[^,], %d, %d, %d",
+        if(sscanf(linea,"%49[^,], %d, %d, %d", 
             catalogo[total].nombre,
             &catalogo[total].dannoBienestar,
             &catalogo[total].saludMentalRequerida,
             &catalogo[total].lugarDestino
         )==4){
-            total++;
+            total++; 
         }
     }
     fclose(archivo);
     if(total==0){
         printf("No se encontraron proyectos validos.\n");
     }
-    return total;
+    return total; 
 }
 
 void asignarProyectos(struct mapa* mapa){
@@ -585,13 +582,13 @@ void mostrarProyectos(struct mapa* mapa){
     struct lugar* lugarActual=mapa->listaLugares;
     int indice=0;
     while(lugarActual!=NULL){
-        struct proyecto* actual=lugarActual->listaDeProyectos;
-        if(actual!=NULL){
-            printf("lugar %d (%s)\n", indice, lugarActual->nombre);
-            while(actual!=NULL){
-                printf("   - %s (DB:%d S:%d Destino: %d)\n",
-                       actual->nombre, actual->dannoBienestar, actual->saludMentalRequerida, actual->lugarDestino);
-                actual=actual->siguiente;
+       struct proyecto* actual=lugarActual->listaDeProyectos;
+       if(actual!=NULL){
+        printf("lugar %d (%s)\n", indice, lugarActual->nombre);
+        while(actual!=NULL){
+            printf("   - %s (DB:%d S:%d Destino: %d)\n",
+            actual->nombre, actual->dannoBienestar, actual->saludMentalRequerida, actual->lugarDestino);
+            actual=actual->siguiente;
             }
         }else{
             printf("Lugar %d (%s)    - no tiene proyectos\n", indice, lugarActual->nombre);
@@ -603,7 +600,7 @@ void mostrarProyectos(struct mapa* mapa){
 
 struct lugar* obtenerLugar(struct mapa* mapa, int posicion){
     struct lugar* lugar= mapa->listaLugares;
-
+    
     for (int i=0; i<posicion;i++){
         if(lugar==NULL){
             break;
@@ -635,7 +632,7 @@ void llegarAlLugar(struct mapa* mapa, struct banda* banda){
             }
             proyectoActual=proyectoActual->siguiente;
         }
-    }
+    } 
     mostrarBienestarLugar(lugar);
 }
 
@@ -672,7 +669,7 @@ void mostrarBienestarMundo(struct mapa* mapa){
     int problemas= pesoActual *100/mapa->pesoTotalProyectos;
     if(problemas<10){
         problemas=10;
-    }
+    }    
     printf("Indice de problemas del mundo: %d%%\n", problemas);
 }
 
@@ -977,4 +974,84 @@ void liberarBanda(struct banda* banda){
 }
 
 
+/* Devuelve el indice del k-esimo lugar (k desde 0) que tiene proyectos, sin contar el lugar 'excluir'. */
+static int indiceLugarConProyectos(struct mapa* mapa, int k, int excluir){
+    struct lugar* l=mapa->listaLugares;
+    int idx=0;
+    int contador=0;
+    while(l!=NULL){
+        if(l->listaDeProyectos!=NULL && idx!=excluir){
+            if(contador==k){
+                return idx;
+            }
+            contador++;
+        }
+        l=l->siguiente;
+        idx++;
+    }
+    return -1;
+}
 
+int eventoConductor(struct mapa* mapa){
+    /* 1. Tirada de probabilidad */
+    if(rand()%100 >= PROB_EVENTO_CONDUCTOR){
+        return 0;
+    }
+
+    /* 2. Contar lugares con proyectos (menos donde estamos) */
+    int actual=mapa->posicionBanda;
+    int total=0;
+    struct lugar* l=mapa->listaLugares;
+    int idx=0;
+    while(l!=NULL){
+        if(l->listaDeProyectos!=NULL && idx!=actual){
+            total++;
+        }
+        l=l->siguiente;
+        idx++;
+    }
+    if(total==0){
+        return 0;
+    }
+
+    /* 3. Elegir hasta 3 destinos distintos al azar */
+    int cantidad=(total<3) ? total : 3;
+    int ofertas[3];
+    int n=0;
+    while(n<cantidad){
+        int candidato=indiceLugarConProyectos(mapa, rand()%total, actual);
+        int repetido=0;
+        for(int i=0; i<n; i++){
+            if(ofertas[i]==candidato){
+                repetido=1;
+            }
+        }
+        if(!repetido){
+            ofertas[n]=candidato;
+            n++;
+        }
+    }
+
+    /* 4. Ofrecer el viaje */
+    printf("\nAmedr el conductor ha llegado a visitarte \"tengo estos lugares, y he escuchado que en cada uno hay asuntos pendientes. Diganme y los llevo\".\n");
+    for(int i=0; i<cantidad; i++){
+        struct lugar* destino=obtenerLugar(mapa, ofertas[i]);
+        printf("  %d) %s (lugar %d) - tiene proyectos\n", i+1, destino->nombre, ofertas[i]);
+    }
+    printf("Elige un destino (0 = rechazar): ");
+    int opcion;
+    if(scanf("%d", &opcion)!=1){
+        int c;
+        while((c=getchar())!='\n' && c!=EOF){}
+        opcion=0;
+    }
+    if(opcion<1 || opcion>cantidad){
+        printf("Le dices al conductor que no, gracias, y el carro se aleja.\n");
+        return 0;
+    }
+
+    /* 5. Mover a la banda (el viaje en carro no cuesta salud) */
+    mapa->posicionBanda=ofertas[opcion-1];
+    printf("El conductor los deja en %s.\n", obtenerLugar(mapa, mapa->posicionBanda)->nombre);
+    return 1;
+}

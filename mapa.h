@@ -1,4 +1,4 @@
-//**
+/**
  * PROYECTO: PORTALCRAFT
  * Autores: Emmanuel Matarrita Pineda, Maria Paula Ureña Azofeifa y Carlos Bruno Diaz Cordoba.
  * Fecha de creacion: 25/11/26
@@ -11,13 +11,16 @@
 #include <stdlib.h>
 #include <time.h>
 
+/* Probabilidad (en %) de que aparezca el conductor al llegar a un lugar */
+#define PROB_EVENTO_CONDUCTOR 10
+
 /**
  * Structs y datos
  */
 
 struct mapa {
     int cantidadDeLugares;
-    int matrizPortales[200][200];
+    int matrizPortales[200][200];    
     int densidadDePortales;
     int posicionBanda;
     int pesoTotalProyectos;
@@ -126,13 +129,13 @@ void crearBanda(struct banda* banda);
 int calcularDijkstra(struct mapa* mapa, int origen, int destino);
 
 /**
- * Asigna las emociones a cada Integrante de la banda de manera enlistada.
+ * Asigna las emociones a cada Integrante de la banda de manera enlistada. 
  */
 
 void asignarEmociones(struct persona* persona);
 
 /**
- * Mostrar emociones de cada persona integrante en la banda.
+ * Mostrar emociones de cada persona integrante en la banda. 
  */
 void mostrarEmociones(struct persona* persona);
 
@@ -143,12 +146,12 @@ void mostrarEmociones(struct persona* persona);
  int calcularSaludMental(struct persona* persona);
 
 /**
- * Lee el catalogo de actores para poder determinar el catalogo del mismo y usarse para asignar con una probabilidad en cada lugar.
+ * Lee el catalogo de actores para poder determinar el catalogo del mismo y usarse para asignar con una probabilidad en cada lugar. 
  */
 int leerCatalogoActores(struct actor catalogo[], int capacidad);
 
 /**
- * Hace la asignacion de los actores en lugar con una probabilidad que haya 1 o 0 actores en cada lugar.
+ * Hace la asignacion de los actores en lugar con una probabilidad que haya 1 o 0 actores en cada lugar. 
  */
 void asignarActores(struct mapa* mapa);
 
@@ -163,7 +166,7 @@ void mostrarActores(struct mapa* mapa);
 int leerCatalogoProyectos(struct proyecto catalogo[], int capacidad);
 
 /**
- * Funcion para poder asignar los proyectos en distintos lugares, tienen nombre, dañobienestar, saludrequerida y destino.
+ * Funcion para poder asignar los proyectos en distintos lugares, tienen nombre, dañobienestar, saludrequerida y destino. 
  */
 void asignarProyectos(struct mapa* mapa);
 
@@ -188,7 +191,7 @@ void llegarAlLugar(struct mapa* mapa, struct banda* banda);
 int calcularPesoProyectos(struct lugar* lugar);
 
 /**
- * Funcion para calcular el peso de proyectos en todo el mapa.
+ * Funcion para calcular el peso de proyectos en todo el mapa. 
  */
 int calcularPesoTotalMundo(struct mapa* mapa);
 
@@ -208,12 +211,12 @@ int calcularBienestarLugar(struct lugar* lugar);
 void mostrarBienestarLugar(struct lugar* lugar);
 
 /**
- * Funcion que se usa para colocar un integrante al azar para quitarle su debida vida por parte del actor.
+ * Funcion que se usa para colocar un integrante al azar para quitarle su debida vida por parte del actor. 
  */
 struct persona* integranteAlAzar(struct banda* banda);
 
 /**
- * Funcion que se usa para ataque del actor, para que le quite salud mental y fisica a uno de los integrantes.
+ * Funcion que se usa para ataque del actor, para que le quite salud mental y fisica a uno de los integrantes. 
  */
 void atacarPorActores(struct mapa* mapa, struct banda* banda);
 
@@ -258,5 +261,12 @@ void liberarMundo(struct mapa* mapa);
  * Libera toda la memoria dinamica de la banda (integrantes y emociones).
  */
 void liberarBanda(struct banda* banda);
+
+/**
+ * Evento aleatorio: con PROB_EVENTO_CONDUCTOR% de probabilidad aparece un conductor que ofrece llevar
+ * a la banda en carro a uno de hasta tres lugares que tienen proyectos. Devuelve 1 si la banda
+ * acepto y fue movida (el llamador debe hacer llegarAlLugar), 0 si no hubo evento o lo rechazo.
+ */
+int eventoConductor(struct mapa* mapa);
 
 #endif // MAPA_H
