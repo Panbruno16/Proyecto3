@@ -19,7 +19,7 @@ int main() {
     int terminar=0;
     struct mapa* miMapa= calloc(1, sizeof(struct mapa));
     struct banda miBanda={0};
-    
+
     while(!terminar){
         menu();
         printf("Opcion: ");
@@ -49,6 +49,7 @@ int main() {
                 return 1;
             }
 
+            asignarSecundarias(miMapa, &miBanda);
             jugar(miMapa, &miBanda);
 
             liberarBanda(&miBanda);
@@ -90,8 +91,9 @@ static void menuTurno(void){
     printf("2. Viajar\n");
     printf("3. Ver estado de la banda\n");
     printf("4. Ver bienestar\n");
-    printf("5. Guardar partida\n");
-    printf("6. Salir\n");
+    printf("5. Hacer una tarea secundaria\n");
+    printf("6. Guardar partida\n");
+    printf("7. Salir\n");
     printf("Opcion: ");
 }
 //SER FUNCION PARA SER MAS COMPACTOM Y SIMPLE EL MAIN
@@ -132,9 +134,12 @@ static void jugar(struct mapa* mapa, struct banda* banda){
                 break;
             }
             case 5:
-                guardarPartida(mapa, banda);
+                evaluarSecundarias(mapa, banda);
                 break;
             case 6:
+            guardarPartida(mapa, banda);
+            break;
+            case 7:
                 salir=1;
                 break;
             default:

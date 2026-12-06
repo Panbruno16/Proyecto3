@@ -79,10 +79,9 @@ struct proyecto {
 
 struct secundaria {
     char nombre[50];
-    int profesionRequerida;
+    char profesionRequerida[50];
     int recompensaMental;
     int recompensaFisica;
-    int lugarDestino;
     struct secundaria* siguiente;
 };
 
@@ -232,6 +231,26 @@ void recalcularTotalesBanda(struct banda* banda);
  * deja elegir uno y llama a ejecutarProyecto.
  */
 void evaluarProyectos(struct mapa* mapa, struct banda* banda);
+
+/**
+ * Funcion que permite leer un catalogo de secundarias y asi poder asignarlas a la banda.
+ */
+int leerCatalogoSecundarias(struct secundaria catalogo[], int capacidad);
+
+/**
+ * Funcion que permite agreagar las secundarias a la banda y asi poder tener mas salud mental y fisica.
+ */
+void asignarSecundarias(struct mapa* mapa, struct banda* banda);
+
+/**
+ * Funcion que evalua las secundarias que tiene la banda y permite elegir una para ejecutarla, asi poder aumentar la salud mental y fisica de la banda.
+ */
+void evaluarSecundarias(struct mapa* mapa, struct banda* banda);
+
+/**
+ * Funcion que permite agregar a un cyuarto integrante a la banda, de manera aleatoria y se retira despues de unos turnos.
+ */
+void eventoCuartoIntegrante(struct banda* banda);
 
 /**
  * Ejecuta un proyecto: el lider (mayor salud mental) paga, el proyecto se borra de su lugar de origen

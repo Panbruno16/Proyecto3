@@ -114,6 +114,79 @@ void crearLugares(struct mapa* mapa){
     }
 }
 
+int leerCatalogoSecundarias(struct secundaria catalogo[], int capacidad){
+    FILE* archivo=fopen("secundarias.txt", "r");
+    if (archivo==NULL){
+        printf("Error al abrir las secundarias, no se pudo crear el mundo\n");
+        return 0;
+    }
+    int total=0;
+    char linea[100];
+    while(fgets(linea, 100, archivo)!=NULL){
+        linea[strcspn(linea, "\n")]=0;
+        if(strlen(linea)==0){
+            continue;
+        }
+        if(total>= capacidad){
+            break;
+        }
+        if(sscanf(linea,"%49[^,], %49[^,], %d, %d", 
+            catalogo[total].nombre,
+            catalogo[total].profesionRequerida,
+            &catalogo[total].recompensaMental,
+            &catalogo[total].recompensaFisica
+        )==4){
+            total++; 
+        }
+    }
+    fclose(archivo);
+    if(total==0){
+        printf("No se encontraron secundarias validas.\n");
+    }
+    return total; 
+}
+
+void asignarSecundarias(struct mapa* mapa, struct banda* banda){
+    struct secundaria catalogo[100];
+    int total=leerCatalogoSecundarias(catalogo, 100);
+    if(total==0){
+        printf("No hay tareas en secundarias.txt\n");
+        return;
+    }
+    int asignadas=0;
+    struct lugar* lugarActual= mapa->listaLugares;
+    while(lugarActual != NULL){
+        if(rand()%100<50){
+            int validos[100];
+            int nv=0;
+            for(int i=0; i<total; i++){
+                struct persona* integrante= banda->integrantes;
+                while(integrante!=NULL){
+                    if(strcmp(integrante->profesion, catalogo[i].profesionRequerida)==0){
+                        validos[nv]=i;
+                        nv++;
+                        break;
+                    }
+                    integrante=integrante->siguiente;
+                }
+            }
+            if(nv>0){
+                struct secundaria* elegido= &catalogo[validos[rand()%nv]];
+                struct secundaria* nuevo = calloc(1, sizeof(struct secundaria));
+                strcpy(nuevo->nombre, elegido->nombre);
+                strcpy(nuevo->profesionRequerida, elegido->profesionRequerida);
+                nuevo->recompensaMental = elegido->recompensaMental;
+                nuevo->recompensaFisica = elegido->recompensaFisica;
+                nuevo->siguiente= lugarActual->listaDeSecundarias;
+                lugarActual->listaDeSecundarias= nuevo;
+                asignadas++;
+            }
+        }
+        lugarActual= lugarActual->siguiente;
+    }
+    printf("Se asignaron %d tareas secundarias en el mundo.\n", asignadas);
+}
+
 void mostrarResumenMundo(struct mapa* mapa){
     printf("Resumen del mundo generado:\n");
     printf("Cantidad de lugares: %d\n", mapa->cantidadDeLugares);
@@ -616,18 +689,22 @@ void llegarAlLugar(struct mapa* mapa, struct banda* banda){
     while(lugarActual!=NULL){
         struct proyecto* proyectoActual=lugarActual->listaDeProyectos;
         while(proyectoActual!=NULL){
-            if(proyectoActual->lugarDestino==mapa->posicionBanda && proyectoActual->aceptado==1){
-                if(hay==0){
+            if(proyectoActual->aceptado==1){
+                aceptadas++;
+                if(proyectoActual->lugarDestino==mapa->posicionBanda){
+                    if(hay==0){
                     printf("\n Mision(es) que puedes ejecutar en el lugar actual:\n");
                     hay=1;
-                    }
+                }
                 printf("  - %s (origen: %s, requiere salud mental: %d)\n", proyectoActual->nombre,lugarActual->nombre, proyectoActual->saludMentalRequerida);
-                aceptadas++;
+                
                 }
                 proyectoActual=proyectoActual->siguiente;
             }
-            lugarActual=lugarActual->siguiente;
         }
+            lugarActual=lugarActual->siguiente;
+        
+    }
     if(hay==0){
         if(aceptadas>0){
             printf(" Tienes mision(es) aceptadas, pero ninguna corresponde a este lugar.\n");
@@ -818,6 +895,90 @@ void evaluarProyectos(struct mapa* mapa, struct banda* banda){
     }
 }
 
+void evaluarSecundarias(struct mapa* mapa, struct banda* banda){
+    struct lugar* lugar=obtenerLugar(mapa, mapa->posicionBanda);
+    if(lugar==NULL){
+        printf("La banda esta en una posicion invalida del mundo\n");
+        return;
+    }
+    int total=0;
+    struct secundaria* actual=lugar->listaDeSecundarias;
+    while(actual!=NULL){
+        total++;
+        printf("%d) %s | requiere profesion: %s | recompensa mental: %d | recompensa fisica: %d\n",
+               total, actual->nombre, actual->profesionRequerida, actual->recompensaMental, actual->recompensaFisica);
+        actual=actual->siguiente;
+    }
+    if(total==0){
+        printf("Aqui no hay tareas secundarias para hacer.\n");
+        return;
+    }
+    printf("¿Cuales tareas haces? (0=ninguna): ");
+    int opcion;
+    if(scanf("%d", &opcion)!=1){
+        int c;
+        while((c=getchar())!='\n' && c!=EOF){}
+        printf("Entrada invalida\n");
+        return;
+    }
+    if(opcion<=0 || opcion>total){
+        printf("Ninguna ha sido seleccionada.\n");
+        return;
+    }
+    int contador=0;
+    struct secundaria* elegida=NULL;
+    actual=lugar->listaDeSecundarias;
+    while(actual!=NULL && elegida==NULL){
+        contador++;
+        if(contador==opcion){
+            elegida=actual;
+        }
+        actual=actual->siguiente;
+    }
+    if(elegida==NULL){
+        return;
+    }
+    struct persona* trabajador=NULL;
+    struct persona* persona=banda->integrantes;
+    while(persona!=NULL){
+        if(strcmp(persona->profesion, elegida->profesionRequerida)==0){
+            trabajador=persona;
+            break;
+        }
+        persona=persona->siguiente;
+    }
+    if(trabajador==NULL){
+        printf("Ningun integrante sabe hacer '%s' (se necesita: %s)\n", elegida->nombre, elegida->profesionRequerida);
+        return;
+    }
+
+    trabajador->saludMental=trabajador->saludMental+elegida->recompensaMental;
+    if(trabajador->saludMental>150){
+        trabajador->saludMental=150;
+    }
+    trabajador->saludFisica=trabajador->saludFisica+elegida->recompensaFisica;
+    if(trabajador->saludFisica>150){
+        trabajador->saludFisica=150;
+    }
+
+    printf("%s hizo '%s': +%d mental | +%d fisica (ahora: %d | %d)\n", trabajador->nombre, elegida->nombre,
+            elegida->recompensaMental, elegida->recompensaFisica, trabajador->saludMental, trabajador->saludFisica);
+    
+    if(lugar->listaDeSecundarias==elegida){
+        lugar->listaDeSecundarias=elegida->siguiente;
+    }else{
+        struct secundaria* anterior=lugar->listaDeSecundarias;
+        while(anterior!=NULL && anterior->siguiente!=elegida){
+            anterior=anterior->siguiente;
+        }
+        if(anterior!=NULL){
+            anterior->siguiente=elegida->siguiente;
+        }
+    }
+    free(elegida);
+    recalcularTotalesBanda(banda);
+}
+
 void ejecutarProyecto(struct mapa* mapa, struct banda* banda, struct proyecto* proyecto, struct lugar* lugarOrigen){
     /* El lider es quien tiene mas salud mental */
     struct persona* lider=banda->integrantes;
@@ -953,6 +1114,12 @@ void liberarMundo(struct mapa* mapa){
             struct proyecto* sigP=pr->siguiente;
             free(pr);
             pr=sigP;
+        }
+        struct secundaria* se = l->listaDeSecundarias;
+        while(se!=NULL){
+            struct secundaria* sigS=se->siguiente;
+            free(se);
+            se=sigS;
         }
         struct lugar* sigL=l->siguiente;
         free(l);
@@ -1254,7 +1421,8 @@ void guardarPartida(struct mapa* mapa, struct banda* banda){
         fprintf(archivo, "%d\n", k);
         secundariaActual=actual->listaDeSecundarias;
         while(secundariaActual!=NULL){
-            fprintf(archivo, "%s|%d|%d|%d|%d\n", secundariaActual->nombre, secundariaActual->profesionRequerida, secundariaActual->recompensaMental, secundariaActual->recompensaFisica, secundariaActual->lugarDestino);
+            fprintf(archivo, "%s|%s|%d|%d\n", secundariaActual->nombre, secundariaActual->profesionRequerida, 
+                secundariaActual->recompensaMental, secundariaActual->recompensaFisica);
             secundariaActual=secundariaActual->siguiente;
         }
         actual=actual->siguiente;
@@ -1350,8 +1518,8 @@ int cargarPartida(struct mapa* mapa, struct banda* banda){
         fscanf(archivo, " %d", &k);
         for(int j=0; j<k; j++){
             struct secundaria* nuevaSecundaria=calloc(1, sizeof(struct secundaria));
-            fscanf(archivo, " %49[^|]|%d|%d|%d|%d\n", nuevaSecundaria->nombre, &nuevaSecundaria->profesionRequerida, &nuevaSecundaria->recompensaMental, 
-                &nuevaSecundaria->recompensaFisica, &nuevaSecundaria->lugarDestino);
+            fscanf(archivo, " %49[^|]|%49[^|]|%d|%d\n", nuevaSecundaria->nombre, nuevaSecundaria->profesionRequerida, &nuevaSecundaria->recompensaMental, 
+                &nuevaSecundaria->recompensaFisica);
             nuevaSecundaria->siguiente=nuevoLugar->listaDeSecundarias;
             nuevoLugar->listaDeSecundarias=nuevaSecundaria;
         }
