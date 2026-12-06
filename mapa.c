@@ -524,19 +524,15 @@ void asignarProyectos(struct mapa* mapa){
     while(lugarActual!=NULL){
         if(rand()%100<40){
             struct proyecto* elegido=&catalogo[rand()%total];
-            if(elegido->lugarDestino<0 || elegido->lugarDestino>=mapa->cantidadDeLugares){
-                printf("Proyecto %s tiene destino invalido, se omite.\n", elegido->nombre);
-            }else{
                 struct proyecto* nuevo=calloc(1, sizeof(struct proyecto));
                 strcpy(nuevo->nombre, elegido->nombre);
                 nuevo->dannoBienestar=elegido->dannoBienestar;
                 nuevo->saludMentalRequerida=elegido->saludMentalRequerida;
-                nuevo->lugarDestino=elegido->lugarDestino;
+                nuevo->lugarDestino=rand()%mapa->cantidadDeLugares;
                 lugarActual->pesoInicialProyectos=lugarActual->pesoInicialProyectos+elegido->dannoBienestar;
 
                 nuevo->siguiente=lugarActual->listaDeProyectos;
                 lugarActual->listaDeProyectos=nuevo;
-            }
         }
         lugarActual=lugarActual->siguiente;
     }
@@ -584,12 +580,14 @@ void llegarAlLugar(struct mapa* mapa, struct banda* banda){
         printf("La banda esta en una posicion invalida del mundo\n");
         return;
     }
+    printf("\n======================================\n");
     printf("Has llegado a %s\n", lugar->nombre);
+    printf("======================================\n");
     atacarPorActores(mapa,banda);
     struct proyecto* proyectoActual=lugar->listaDeProyectos;
 
     if (proyectoActual!=NULL){
-        printf("Proyectos disponibles:\n");
+        printf("Proyectos en este lugar (origenes):\n");
         while(proyectoActual!=NULL){
             printf("  - %s (Destino: %d, Requiere salud mental: %d)\n", proyectoActual->nombre, proyectoActual->lugarDestino,proyectoActual->saludMentalRequerida);
             printf("    Este provoca un daño de: %d\n", proyectoActual->dannoBienestar);
@@ -600,7 +598,26 @@ void llegarAlLugar(struct mapa* mapa, struct banda* banda){
             }
             proyectoActual=proyectoActual->siguiente;
         }
-    } 
+    }
+    int hay=0;
+    struct lugar* lugarActual=mapa->listaLugares;
+    while(lugarActual!=NULL){
+        struct proyecto* proyectoActual=lugarActual->listaDeProyectos;
+        while(proyectoActual!=NULL){
+            if(proyectoActual->lugarDestino==mapa->posicionBanda){
+                if(hay==0){
+                    printf("Proyectos que puedes ejecutar en el lugar actual:\n");
+                    hay=1;
+                    }
+                printf("  - %s (origen: %s, requiere salud mental: %d)\n", proyectoActual->nombre,lugarActual->nombre, proyectoActual->saludMentalRequerida);
+                }
+                proyectoActual=proyectoActual->siguiente;
+            }
+            lugarActual=lugarActual->siguiente;
+        }
+    if(hay==0){
+        printf("Aqui no hay proyectos que puedas ejecutar.\n");
+    }
     mostrarBienestarLugar(lugar);
 }
 
@@ -816,6 +833,7 @@ void ejecutarProyecto(struct mapa* mapa, struct banda* banda, struct proyecto* p
         printf("Proyecto cancelado.\n");
         return;
     }
+    int bienestarAntes=calcularBienestarLugar(lugarOrigen);
 
     lider->saludMental=lider->saludMental-proyecto->saludMentalRequerida;
 
@@ -836,7 +854,7 @@ void ejecutarProyecto(struct mapa* mapa, struct banda* banda, struct proyecto* p
     recalcularTotalesBanda(banda);
 
     printf("¡Proyecto completado! %s quedo con %d de salud mental.\n", lider->nombre, lider->saludMental);
-    mostrarBienestarLugar(lugarOrigen);
+    printf("Saneamiento de %s (origen del proyecto) de %d%% a %d%%\n", lugarOrigen->nombre, bienestarAntes, calcularBienestarLugar(lugarOrigen));
     mostrarBienestarMundo(mapa);
 }
 
@@ -1119,7 +1137,7 @@ void viajar(struct mapa* mapa, struct banda* banda){
             printf(" -> ");
         }
     }
-
+    printf("\n");
     int costo=distancia[destino];
     int cantidad= contarIntegrantes(banda);
     int pago= costo/cantidad;
@@ -1136,7 +1154,11 @@ void viajar(struct mapa* mapa, struct banda* banda){
         persona=persona->siguiente;
     }
     recalcularTotalesBanda(banda);
+    if(pago==0){
+        printf("Costo Total de salud: %d - el viaje fue tan corto que no hubo un desgaste por nadie de la banda\n", costo);
+    }else{
     printf("Costo Total de salud: %d - cada integrante pago %d de mental y fisica\n", costo, pago);
+    }
     verificarMuertes(banda);
     if(banda->integrantes==NULL){
         printf("La banda se ha perdido y no volvieron a saber nada de ellos...\n");
@@ -1160,7 +1182,7 @@ void configurarMundo(struct mapa* mapa){
     mapa->cantidadDeLugares=100+rand()%101;
     int densidad[5]={2, 5, 10, 20, 35};
     mapa->densidadDePortales=densidad[rand()%5];
-    printf("Mundo configurado con %d lugares y una densidad de portales de %d.\n", mapa->cantidadDeLugares, mapa->densidadDePortales);
+    printf("\nMundo configurado con %d lugares y una densidad de portales de %d.\n", mapa->cantidadDeLugares, mapa->densidadDePortales);
 
 }
 

@@ -19,7 +19,7 @@ int main() {
     int terminar=0;
     struct mapa* miMapa= calloc(1, sizeof(struct mapa));
     struct banda miBanda={0};
-
+    
     while(!terminar){
         menu();
         printf("Opcion: ");

@@ -1,0 +1,16 @@
+nombre,profesionRequerida,recompensaMental,recompensaFisica
+Reparar el techo del albergue,Carpintero,15,10
+Taller de computación para jóvenes,Programador,18,5
+Atender heridos en la clínica,Enfermero,20,10
+Muestrear el río,Biologo,12,14
+Sembrar el huerto comunal,Agrologo,12,16
+Ordenar las cuentas de la junta,Contador,15,5
+Charla sobre ética en la plaza,Filosofo,20,4
+Arreglar la barda de la escuela,Albañil,10,18
+Clase de refuerzo escolar,Profesor,16,6
+Instalar el sistema de agua,Ingeniero,15,12
+Poda de los árboles del parque,Biologo,10,15
+Curar animales del refugio,Enfermero,18,9
+Capacitar en oficios,Albañil,12,14
+Contabilidad de la cooperativa,Contador,14,6
+Revisión del puente,Ingeniero,18,8
