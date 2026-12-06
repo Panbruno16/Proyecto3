@@ -73,6 +73,7 @@ struct proyecto {
     int dannoBienestar;
     int saludMentalRequerida;
     int lugarDestino;
+    int aceptado;
     struct proyecto* siguiente;
 };
 

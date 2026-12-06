@@ -529,6 +529,7 @@ void asignarProyectos(struct mapa* mapa){
                 nuevo->dannoBienestar=elegido->dannoBienestar;
                 nuevo->saludMentalRequerida=elegido->saludMentalRequerida;
                 nuevo->lugarDestino=rand()%mapa->cantidadDeLugares;
+                nuevo->aceptado=0;
                 lugarActual->pesoInicialProyectos=lugarActual->pesoInicialProyectos+elegido->dannoBienestar;
 
                 nuevo->siguiente=lugarActual->listaDeProyectos;
@@ -586,37 +587,53 @@ void llegarAlLugar(struct mapa* mapa, struct banda* banda){
     atacarPorActores(mapa,banda);
     struct proyecto* proyectoActual=lugar->listaDeProyectos;
 
-    if (proyectoActual!=NULL){
-        printf("Proyectos en este lugar (origenes):\n");
-        while(proyectoActual!=NULL){
-            printf("  - %s (Destino: %d, Requiere salud mental: %d)\n", proyectoActual->nombre, proyectoActual->lugarDestino,proyectoActual->saludMentalRequerida);
-            printf("    Este provoca un daño de: %d\n", proyectoActual->dannoBienestar);
-            if(proyectoActual->lugarDestino == mapa->posicionBanda){
-                printf("    -> puedes ejecutarlo aqui\n");
-            }else{
-                printf("    -> viaja al lugar %d para ejecutarlo\n", proyectoActual->lugarDestino);
+    while(proyectoActual!=NULL){
+        if(proyectoActual->aceptado==1){
+            printf("\n Mision(es) aceptada(s): %s\n", proyectoActual->nombre);
+            printf("  Pendiente - viaja a %s para ejecutarla (opcion 1)\n", obtenerLugar(mapa, proyectoActual->lugarDestino)->nombre);
+        }else{
+            printf("\n Propuesta: %s\n", proyectoActual->nombre);
+            printf("   Destino: %s | Requiere salud mental: %d | Daño causante: %d\n", obtenerLugar(mapa, proyectoActual->lugarDestino)->nombre, proyectoActual->saludMentalRequerida, proyectoActual->dannoBienestar);
+            printf("   -> ¿Aceptar mision? (1 = si, 0 = no): ");
+            int respuesta;
+            if(scanf("%d", &respuesta)!=1){
+                int c;
+                while((c=getchar()) != '\n' && c!=EOF){}
+                respuesta=0;
             }
-            proyectoActual=proyectoActual->siguiente;
+            if(respuesta==1){
+                proyectoActual->aceptado=1;
+                printf("  Mision aceptada, viaja a %s para ejecutarla.\n", obtenerLugar(mapa, proyectoActual->lugarDestino)->nombre);
+            }else{
+                printf("  Mision rechazada, puedes volver a aceptarla cuando quieras.\n");
+            }
         }
+        proyectoActual=proyectoActual->siguiente; 
     }
     int hay=0;
+    int aceptadas=0;
     struct lugar* lugarActual=mapa->listaLugares;
     while(lugarActual!=NULL){
         struct proyecto* proyectoActual=lugarActual->listaDeProyectos;
         while(proyectoActual!=NULL){
-            if(proyectoActual->lugarDestino==mapa->posicionBanda){
+            if(proyectoActual->lugarDestino==mapa->posicionBanda && proyectoActual->aceptado==1){
                 if(hay==0){
-                    printf("Proyectos que puedes ejecutar en el lugar actual:\n");
+                    printf("\n Mision(es) que puedes ejecutar en el lugar actual:\n");
                     hay=1;
                     }
                 printf("  - %s (origen: %s, requiere salud mental: %d)\n", proyectoActual->nombre,lugarActual->nombre, proyectoActual->saludMentalRequerida);
+                aceptadas++;
                 }
                 proyectoActual=proyectoActual->siguiente;
             }
             lugarActual=lugarActual->siguiente;
         }
     if(hay==0){
-        printf("Aqui no hay proyectos que puedas ejecutar.\n");
+        if(aceptadas>0){
+            printf(" Tienes mision(es) aceptadas, pero ninguna corresponde a este lugar.\n");
+        }else{
+            printf(" No tienes misiones aceptadas, busca proyectos en otros lugares.\n");
+        }
     }
     mostrarBienestarLugar(lugar);
 }
@@ -748,7 +765,7 @@ void evaluarProyectos(struct mapa* mapa, struct banda* banda){
     while(l!=NULL){
         struct proyecto* pr=l->listaDeProyectos;
         while(pr!=NULL){
-            if(pr->lugarDestino==posActual){
+            if(pr->lugarDestino==posActual && pr->aceptado==1){
                 total++;
                 printf("%d) %s | origen: %s | requiere salud mental: %d | daño: %d\n",
                        total, pr->nombre, l->nombre, pr->saludMentalRequerida, pr->dannoBienestar);
@@ -759,7 +776,7 @@ void evaluarProyectos(struct mapa* mapa, struct banda* banda){
     }
 
     if(total==0){
-        printf("No hay proyectos ejecutables en este lugar.\n");
+        printf("No hay misiones aceptadas que ejecutar aqui.\n");
         return;
     }
 
@@ -784,7 +801,7 @@ void evaluarProyectos(struct mapa* mapa, struct banda* banda){
     while(l!=NULL && elegido==NULL){
         struct proyecto* pr=l->listaDeProyectos;
         while(pr!=NULL && elegido==NULL){
-            if(pr->lugarDestino==posActual){
+            if(pr->lugarDestino==posActual && pr->aceptado==1){
                 contador++;
                 if(contador==opcion){
                     elegido=pr;
@@ -1224,7 +1241,8 @@ void guardarPartida(struct mapa* mapa, struct banda* banda){
         fprintf(archivo, "%d\n", k);
         proyectoActual=actual->listaDeProyectos;
         while(proyectoActual!=NULL){
-            fprintf(archivo, "%s|%d|%d|%d\n", proyectoActual->nombre, proyectoActual->dannoBienestar, proyectoActual->saludMentalRequerida, proyectoActual->lugarDestino);
+            fprintf(archivo, "%s|%d|%d|%d|%d\n", proyectoActual->nombre, proyectoActual->dannoBienestar, proyectoActual->saludMentalRequerida, 
+                proyectoActual->lugarDestino, proyectoActual->aceptado);
             proyectoActual=proyectoActual->siguiente;
         }
         k=0;
@@ -1324,7 +1342,8 @@ int cargarPartida(struct mapa* mapa, struct banda* banda){
         fscanf(archivo, " %d", &k);
         for(int j=0; j<k; j++){
             struct proyecto* nuevoProyecto=calloc(1, sizeof(struct proyecto));
-            fscanf(archivo, " %49[^|]|%d|%d|%d\n", nuevoProyecto->nombre, &nuevoProyecto->dannoBienestar, &nuevoProyecto->saludMentalRequerida, &nuevoProyecto->lugarDestino);
+            fscanf(archivo, " %49[^|]|%d|%d|%d|%d\n", nuevoProyecto->nombre, &nuevoProyecto->dannoBienestar, &nuevoProyecto->saludMentalRequerida,
+                 &nuevoProyecto->lugarDestino, &nuevoProyecto->aceptado);
             nuevoProyecto->siguiente=nuevoLugar->listaDeProyectos;
             nuevoLugar->listaDeProyectos=nuevoProyecto;
         }
