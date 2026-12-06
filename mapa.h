@@ -124,9 +124,9 @@ void recorrerMapa(struct mapa* mapa, int nodoInicio, int* visitados);
 void crearBanda(struct banda* banda);
 
 /**
- * Calcula la distancia mínima entre dos lugares usando el algoritmo de Dijkstra.
+ * Calcula la distancia mínima entre todos los lugares usando el algoritmo de Dijkstra.
  */
-int calcularDijkstra(struct mapa* mapa, int origen, int destino);
+void calcularDijkstra(struct mapa* mapa, int origen, int distancia[], int anteriores[]);
 
 /**
  * Asigna las emociones a cada Integrante de la banda de manera enlistada. 
@@ -220,6 +220,7 @@ struct persona* integranteAlAzar(struct banda* banda);
  */
 void atacarPorActores(struct mapa* mapa, struct banda* banda);
 
+
 /**
  * Suma la salud mental y fisica de los integrantes y actualiza los totales de la banda.
  */
@@ -268,5 +269,21 @@ void liberarBanda(struct banda* banda);
  * acepto y fue movida (el llamador debe hacer llegarAlLugar), 0 si no hubo evento o lo rechazo.
  */
 int eventoConductor(struct mapa* mapa);
+
+/**
+ * Funcion que verifica si algun integrante de la banda ha muerto y lo elimina de la lista. 
+ */
+void verificarMuertes(struct banda* banda);
+
+/**
+ * Funcion para viajar entre lugares.
+ */
+void viajar(struct mapa* mapa, struct banda* banda);
+
+/**
+ * funcion para contar los integrantes de la banda. 
+ */
+int contarIntegrantes(struct banda* banda);
+
 
 #endif // MAPA_H

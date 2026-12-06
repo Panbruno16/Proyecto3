@@ -10,10 +10,15 @@
 #include <stdlib.h>
 #include <string.h>
 
+static int leerEntero(void);
+static void jugar(struct mapa* mapa, struct banda* banda);
+
 int main() {
     srand(time(NULL));
 
     int terminar=0;
+    int opcion=0;
+
     while(!terminar){
         menu();
         printf("Opcion: ");
@@ -98,7 +103,7 @@ static void jugar(struct mapa* mapa, struct banda* banda){
             break;
         }
         if(estado==-1){
-            printf("\nDERROTA: la banda se quedo sin salud fisica.\n");
+            printf("\nDERROTA: la banda se quedo sin salud fisica o mental.\n");
             break;
         }
 
@@ -109,11 +114,7 @@ static void jugar(struct mapa* mapa, struct banda* banda){
                 evaluarProyectos(mapa, banda);
                 break;
             case 2: {
-                int anterior=mapa->posicionBanda;
-                moverBanda(mapa, banda);
-                if(mapa->posicionBanda!=anterior){
-                    llegarAlLugar(mapa, banda);
-                }
+                viajar(mapa, banda);
                 break;
             }
             case 3:

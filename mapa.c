@@ -10,13 +10,12 @@
 #include <stdlib.h>
 #include <string.h>
 
-void menu() {
-    printf("Bienvenido al juego PortalCraft!\n");
-    printf("Seleccione una opcion:\n");
+void menu(){
+    printf("\n##########################################\n");
+    printf("\n########### BIENVENIDO A PORTALCRAFT ###########\n");
+    printf("\n##########################################\n");
     printf("1. Iniciar juego\n");
-    printf("2. Cargar juego\n");
-    printf("3. Salir\n");
-};
+    printf("2. Salir\n");}
 
 void generarMapa(struct mapa* mapa){
     //mapa->cantidadDeLugares= 100 + rand() % 101;
@@ -361,12 +360,9 @@ void mostrarEmociones(struct persona* persona){
     }
 }
 
-int calcularDijkstra(struct mapa* mapa, int origen, int destino){
+void calcularDijkstra(struct mapa* mapa, int origen, int distancia[], int anteriores[]){
     int n  = mapa->cantidadDeLugares;
-    int distancia[200];
     int visitado[200];
-    int anteriores[200];
-    
     for(int i=0; i<n; i++){
         distancia[i]= INT_MAX;
         visitado[i]= 0;
@@ -397,37 +393,6 @@ int calcularDijkstra(struct mapa* mapa, int origen, int destino){
             }
         }
     }
-
-    if(distancia[destino]== INT_MAX){
-        printf("No hay ruta desde %d hasta %d\n", origen, destino);
-        return -1;
-    }
-
-    int ruta[200];
-    int pasos=0;
-    int actual= destino;
-
-    while(actual != -1){
-        ruta[pasos]= actual;
-        pasos++;
-        actual= anteriores[actual];
-    }
-
-
-    //Verficiar
-    printf("Ruta desde %d hasta %d| \n", origen, destino);
-    printf("Costo total de salud: %d\n", distancia[destino]);
-    printf("Ruta: ");
-    for(int i=pasos-1; i>=0; i--){
-        printf("%d", ruta[i]);
-        if(i>0){
-            printf(" -> ");
-        }
-    }
-    printf("\n");
-    
-
-    return distancia[destino];
 }
 
 int leerCatalogoActores(struct actor catalogo[], int capacidad){
@@ -715,6 +680,7 @@ struct persona* integranteAlAzar(struct banda* banda){
     }
     return actual;
 }
+
 void atacarPorActores(struct mapa* mapa, struct banda* banda){
     struct lugar* lugar= obtenerLugar(mapa, mapa->posicionBanda);
     if(lugar==NULL){
@@ -917,7 +883,7 @@ void moverBanda(struct mapa* mapa, struct banda* banda){
 }
 
 int estadoJuego(struct mapa* mapa, struct banda* banda){
-    if(banda->integrantes==NULL || banda->saludFisicaBanda<=0){
+    if(banda->integrantes==NULL || banda->saludFisicaBanda<=0 || banda->saludMentalBanda<=0){
         return -1;   /* derrota: la banda no tiene salud fisica */
     }
     if(calcularPesoTotalMundo(mapa)==0){
@@ -1055,3 +1021,136 @@ int eventoConductor(struct mapa* mapa){
     printf("El conductor los deja en %s.\n", obtenerLugar(mapa, mapa->posicionBanda)->nombre);
     return 1;
 }
+
+void verificarMuertes(struct banda* banda){
+    struct persona* actual=banda->integrantes;
+    struct persona* anterior= NULL;
+    while(actual!=NULL){
+        if(actual->saludMental<=0 || actual->saludFisica<=0){
+            printf("%s ha muerto debido a falta de salud.\n", actual->nombre);
+            struct persona* siguiente=actual->siguiente;
+            if (anterior==NULL){
+                banda->integrantes=siguiente;
+            }else{
+                anterior->siguiente=siguiente;
+            }
+            free(actual);
+            actual=siguiente;
+        }else{
+            anterior=actual;
+            actual=actual->siguiente;
+        }
+    }
+    recalcularTotalesBanda(banda);
+} 
+
+void viajar(struct mapa* mapa, struct banda* banda){
+    int origen=mapa->posicionBanda;
+    int n = mapa->cantidadDeLugares;
+
+    if(banda->integrantes==NULL){
+        printf("No queda nadie en la banda\n");
+        return;
+    }
+    int distancia[200];
+    int anterior[200];
+    calcularDijkstra(mapa, origen, distancia, anterior);
+    int indices[200];
+    for(int i=0; i<n; i++){
+        indices[i]=i;
+    }
+    for(int k=0; k<n-1; k++){
+        int min=k;
+        for(int j=k+1; j<n; j++){
+            if(distancia[indices[j]]<distancia[indices[min]]){
+                min=j;
+            }
+        }
+        int temp=indices[k];
+        indices[k]=indices[min];
+        indices[min]=temp;
+    }
+    int mostrados=0;
+    int listaMostrados[16];
+    for(int k=0; k<n && mostrados<15; k++){
+        int i=indices[k];
+        if(i==origen){
+            continue;
+        }     
+        if(distancia[i]==INT_MAX){
+            continue;
+        }
+        mostrados++;
+        listaMostrados[mostrados]=i;
+        printf("%d) %s (costo de viaje: %d)\n",mostrados, obtenerLugar(mapa,i)->nombre, distancia[i]);
+    }
+    if(mostrados==0){
+        printf("No hay lugares accesibles desde este lugar.\n");
+        return;
+    }
+
+    printf("¿A donde viajas?\n0=Cancelar\n");
+    int opcion;
+    scanf("%d", &opcion);
+    if(opcion==0){
+        return;
+    }
+    if(opcion<1||opcion>mostrados){
+        printf("Opción inválida.\n");
+        return;
+    }
+    int destino=listaMostrados[opcion];
+
+    int pasos=0;
+    int actual=destino;
+    int caminos[200];
+    while(actual!=-1){
+        caminos[pasos]=actual;
+        pasos++;
+        actual=anterior[actual];
+    }
+    printf("Ruta: \n");
+    for(int i=pasos-1; i>=0; i--){
+        printf("%s", obtenerLugar(mapa, caminos[i])->nombre);
+        if(i>0){
+            printf(" -> ");
+        }
+    }
+
+    int costo=distancia[destino];
+    int cantidad= contarIntegrantes(banda);
+    int pago= costo/cantidad;
+    struct persona* persona=banda->integrantes;
+    while(persona!=NULL){
+        persona->saludFisica=persona->saludFisica-pago;
+        persona->saludMental=persona->saludMental-pago;
+        if(persona->saludFisica<0){
+            persona->saludFisica=0;
+        }
+        if(persona->saludMental<0){
+            persona->saludMental=0;
+        }
+        persona=persona->siguiente;
+    }
+    recalcularTotalesBanda(banda);
+    printf("Costo Total de salud: %d - cada integrante pago %d de mental y fisica\n", costo, pago);
+    verificarMuertes(banda);
+    if(banda->integrantes==NULL){
+        printf("La banda se ha perdido y no volvieron a saber nada de ellos...\n");
+        return;
+    }
+    mapa->posicionBanda=destino;
+    llegarAlLugar(mapa, banda);
+}
+
+int contarIntegrantes(struct banda* banda){
+    int total=0;
+    struct persona* actual=banda->integrantes;
+    while(actual!=NULL){
+        total++;
+        actual=actual->siguiente;
+    }
+    return total;
+}
+
+
