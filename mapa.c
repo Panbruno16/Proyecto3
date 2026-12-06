@@ -15,7 +15,10 @@ void menu(){
     printf("\n########### BIENVENIDO A PORTALCRAFT ###########\n");
     printf("\n##########################################\n");
     printf("1. Iniciar juego\n");
-    printf("2. Salir\n");}
+    printf("2. Cargar juego\n");
+    printf("3. Salir\n");
+    printf("Opcion: ");
+}
 
 void generarMapa(struct mapa* mapa){
     //mapa->cantidadDeLugares= 100 + rand() % 101;
@@ -1214,6 +1217,7 @@ void guardarPartida(struct mapa* mapa, struct banda* banda){
             fprintf(archivo, "%s|%d|%d|%d|%d\n", secundariaActual->nombre, secundariaActual->profesionRequerida, secundariaActual->recompensaMental, secundariaActual->recompensaFisica, secundariaActual->lugarDestino);
             secundariaActual=secundariaActual->siguiente;
         }
+        actual=actual->siguiente;
     }
     int m=0;
     struct persona* personaActual=banda->integrantes;

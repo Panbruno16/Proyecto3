@@ -1,0 +1,140 @@
+PORTALCRAFT1
+20 35 13 36
+0 21 0 25 0 0 0 48 22 0 48 0 37 35 40 0 0 0 0 0 
+44 0 7 36 0 0 4 20 22 0 0 0 1 38 0 0 0 0 0 0 
+0 14 0 0 0 1 17 0 0 0 0 0 0 18 22 38 0 45 0 22 
+0 0 0 0 0 47 37 0 0 0 0 0 0 17 0 28 0 0 0 45 
+0 0 45 0 0 0 38 0 31 0 39 17 0 0 0 0 19 0 0 33 
+0 0 0 39 0 0 9 0 47 0 0 0 30 16 18 0 0 35 47 0 
+0 0 3 0 0 0 0 0 39 0 26 0 30 0 0 0 42 50 0 0 
+0 28 0 32 29 9 27 0 0 0 44 0 19 0 48 6 0 49 0 9 
+0 0 0 32 0 0 0 0 0 0 0 34 15 0 0 0 20 34 18 0 
+35 0 0 50 0 0 0 0 7 0 0 3 0 0 0 0 42 0 0 0 
+0 0 0 0 44 20 14 34 0 0 0 4 0 10 0 15 0 0 0 0 
+0 27 0 24 0 0 1 0 0 25 0 0 8 29 0 0 0 0 38 0 
+0 31 0 0 0 0 4 0 0 0 0 0 0 0 0 19 10 0 0 50 
+0 0 0 6 39 0 0 24 0 37 29 0 0 0 0 0 0 1 42 17 
+28 0 35 0 0 0 0 0 24 0 0 0 27 0 0 0 0 0 0 26 
+1 0 0 0 0 5 0 0 48 3 0 0 0 14 0 0 0 7 0 0 
+0 7 0 32 0 0 0 0 0 0 36 0 0 0 21 45 0 0 17 0 
+39 0 36 0 42 0 0 0 0 0 0 0 0 0 31 0 0 0 0 0 
+0 0 0 0 0 11 0 0 0 0 0 0 0 0 22 0 48 0 0 0 
+39 0 20 0 10 0 0 0 0 0 0 5 0 0 39 43 0 0 0 0 
+Ciudad de Cristal|10
+1
+Ratero del sector|5|0
+1
+Parque eólico en La Cangreja|10|45|17
+0
+Bosque Susurrante|0
+1
+Empresario sin escrúpulos|8|2
+0
+0
+Ruinas Antiguas|8
+0
+1
+Río limpio para El Guarco|8|50|5
+0
+Puerto Eclipse|0
+0
+0
+0
+Torre del Mago|0
+1
+Policía corrupto|3|6
+0
+0
+ad|0
+1
+Megacorporación verde|10|4
+0
+0
+gg|0
+1
+Ratero del sector|5|0
+0
+0
+Bienvenido|0
+0
+0
+0
+salida|10
+0
+1
+Parque eólico en La Cangreja|10|45|17
+0
+salidaa|0
+0
+0
+0
+k|0
+1
+Megacorporación verde|10|4
+0
+0
+limits|0
+1
+Stivonie|7|8
+0
+0
+aq|0
+0
+0
+0
+lal|0
+1
+Policía corrupto|3|6
+0
+0
+ok|8
+1
+DonaldoTrompas|15|10
+1
+Río limpio para El Guarco|8|50|5
+0
+bueno|0
+0
+0
+0
+pishup|0
+1
+Megacorporación verde|10|4
+0
+0
+yolanda|0
+0
+0
+0
+Rayo|0
+0
+0
+0
+mcqueen|0
+1
+Ratero del sector|5|0
+0
+0
+3
+Integrante 3|Filosofo|63|87
+5
+Ansiedad|17|1
+Estres|19|1
+Pereza|19|1
+Disciplina|6|0
+Felicidad|19|0
+Integrante 2|Agrologo|62|55
+5
+Ansiedad|13|1
+Estres|13|1
+Pereza|6|1
+Disciplina|7|0
+Felicidad|19|0
+Integrante 1|Profesor|72|52
+5
+Ansiedad|18|1
+Estres|16|1
+Pereza|5|1
+Disciplina|16|0
+Felicidad|10|0
+0

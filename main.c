@@ -17,7 +17,8 @@ int main() {
     srand(time(NULL));
 
     int terminar=0;
-    int opcion=0;
+    struct mapa* miMapa= calloc(1, sizeof(struct mapa));
+    struct banda miBanda={0};
 
     while(!terminar){
         menu();
@@ -25,12 +26,8 @@ int main() {
         int opcion=leerEntero();
 
         if(opcion==1){
-            struct mapa* miMapa=calloc(1, sizeof(struct mapa));
-            struct banda miBanda={0};
-            miMapa->densidadDePortales=10;
-            miMapa->cantidadDeLugares=200;
+            configurarMundo(miMapa);
             crearLugares(miMapa);
-
             if(miMapa->cantidadDeLugares<=0){
                 printf("No hay mundo, no se puede iniciar la banda.\n");
                 free(miMapa);
@@ -56,16 +53,21 @@ int main() {
 
             liberarBanda(&miBanda);
             liberarMundo(miMapa);
-            free(miMapa);
             terminar=1;
         }else if(opcion==2){
-            printf("Cargar juego todavia no esta implementado.\n");
+            if(cargarPartida(miMapa, &miBanda)){
+                jugar(miMapa, &miBanda);
+                liberarBanda(&miBanda);
+                liberarMundo(miMapa);
+                terminar=1;
+            }
         }else if(opcion==3){
             terminar=1;
         }else{
             printf("Opcion invalida.\n");
         }
     }
+    free(miMapa);
     return 0;
 }
 
@@ -88,7 +90,8 @@ static void menuTurno(void){
     printf("2. Viajar\n");
     printf("3. Ver estado de la banda\n");
     printf("4. Ver bienestar\n");
-    printf("5. Salir\n");
+    printf("5. Guardar partida\n");
+    printf("6. Salir\n");
     printf("Opcion: ");
 }
 //SER FUNCION PARA SER MAS COMPACTOM Y SIMPLE EL MAIN
@@ -129,6 +132,9 @@ static void jugar(struct mapa* mapa, struct banda* banda){
                 break;
             }
             case 5:
+                guardarPartida(mapa, banda);
+                break;
+            case 6:
                 salir=1;
                 break;
             default:
@@ -137,3 +143,4 @@ static void jugar(struct mapa* mapa, struct banda* banda){
     }
 }
 //UN SALUDO: att: Sander
+//una, un uh... UN SALUDO A LA GRASAAA: att:Marciano
