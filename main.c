@@ -11,57 +11,127 @@
 #include <string.h>
 
 int main() {
-srand(time(NULL)); 
-    struct mapa miMapa = {0};    
-    struct banda miBanda;    
-    miMapa.densidadDePortales = 10;
-    miMapa.cantidadDeLugares = 200;
-    crearLugares(&miMapa);
+    srand(time(NULL));
 
-    if(miMapa.cantidadDeLugares > 0){
-        miMapa.posicionBanda = rand() % miMapa.cantidadDeLugares;
-    }else{
-        printf("No hay mundo, no se puede iniciar la banda.\n");
-        return 1;
+    int terminar=0;
+    while(!terminar){
+        menu();
+        printf("Opcion: ");
+        int opcion=leerEntero();
+
+        if(opcion==1){
+            struct mapa* miMapa=calloc(1, sizeof(struct mapa));
+            struct banda miBanda={0};
+            miMapa->densidadDePortales=10;
+            miMapa->cantidadDeLugares=200;
+            crearLugares(miMapa);
+
+            if(miMapa->cantidadDeLugares<=0){
+                printf("No hay mundo, no se puede iniciar la banda.\n");
+                free(miMapa);
+                return 1;
+            }
+
+            miMapa->posicionBanda=rand()%miMapa->cantidadDeLugares;
+            asignarActores(miMapa);
+            asignarProyectos(miMapa);
+            miMapa->pesoTotalProyectos=calcularPesoTotalMundo(miMapa);
+            generarMapa(miMapa);
+            asegurarComponenteConexa(miMapa);
+            crearBanda(&miBanda);
+
+            if(miBanda.integrantes==NULL){
+                printf("No se pudo crear la banda.\n");
+                liberarMundo(miMapa);
+                free(miMapa);
+                return 1;
+            }
+
+            jugar(miMapa, &miBanda);
+
+            liberarBanda(&miBanda);
+            liberarMundo(miMapa);
+            free(miMapa);
+            terminar=1;
+        }else if(opcion==2){
+            printf("Cargar juego todavia no esta implementado.\n");
+        }else if(opcion==3){
+            terminar=1;
+        }else{
+            printf("Opcion invalida.\n");
+        }
     }
-
-    asignarActores(&miMapa);
-    asignarProyectos(&miMapa);
-    miMapa.pesoTotalProyectos = calcularPesoTotalMundo(&miMapa);
-    generarMapa(&miMapa);
-    asegurarComponenteConexa(&miMapa);
-    crearBanda(&miBanda);
-    
-    printf("\nPRUEBA: posicion inicial\n");
-    printf("La banda nacio en el lugar %d\n", miMapa.posicionBanda);
-
-    printf("\nPRUEBA: obtenerLugar \n");
-    struct lugar* lugar0 = obtenerLugar(&miMapa, 0);
-    if(lugar0 != NULL) printf("Lugar 0: %s\n", lugar0->nombre);
-
-    struct lugar* lUltimo = obtenerLugar(&miMapa, miMapa.cantidadDeLugares - 1);
-    if(lUltimo != NULL) printf("Ultimo lugar (%d): %s\n", miMapa.cantidadDeLugares-1, lUltimo->nombre);
-
-    struct lugar* lMalo = obtenerLugar(&miMapa, miMapa.cantidadDeLugares + 10);
-    if(lMalo == NULL) printf("Posicion invalida -> NULL (correcto!) \n");
-
-    printf("\nPRUEBA: llegar al Lugar (lugar de la banda)\n");
-    llegarAlLugar(&miMapa, &miBanda);
-    
-    printf("\nPRUEBA: ataque en otro lugar\n");
-    miMapa.posicionBanda = 0;
-    llegarAlLugar(&miMapa, &miBanda);
-    printf("Totales banda -> Mental: %d | Fisica: %d\n",
-       miBanda.saludMentalBanda, miBanda.saludFisicaBanda);
-
-    printf("\nPRUEBA: bienestar\n");
-    mostrarBienestarMundo(&miMapa);
-    if(obtenerLugar(&miMapa, miMapa.posicionBanda) != NULL){   // ← guard
-        mostrarBienestarLugar(obtenerLugar(&miMapa, miMapa.posicionBanda));
-    }
-
-    //mostrarResumenMundo(&miMapa);
-    mostrarActores(&miMapa);
-    //mostrarProyectos(&miMapa);
     return 0;
+}
+
+// Lee un entero de la consola; devuelve -1 si la entrada no es un numero.
+static int leerEntero(void){
+    int valor;
+    if(scanf("%d", &valor)!=1){
+        int c;
+        while((c=getchar())!='\n' && c!=EOF){}
+        return -1;
+    }
+    return valor;
+}
+
+static void menuTurno(void){
+    printf("\n##########################################\n");
+    printf("\n######## ¿QUE SE LE ANTOJA HACER? ########\n");
+    printf("\n##########################################\n");
+    printf("1. Ejecutar un proyecto\n");
+    printf("2. Viajar\n");
+    printf("3. Ver estado de la banda\n");
+    printf("4. Ver bienestar\n");
+    printf("5. Salir\n");
+    printf("Opcion: ");
+}
+//SER FUNCION PARA SER MAS COMPACTOM Y SIMPLE EL MAIN
+static void jugar(struct mapa* mapa, struct banda* banda){
+    int salir=0;
+    llegarAlLugar(mapa, banda);
+
+    while(!salir){
+        int estado=estadoJuego(mapa, banda);
+        if(estado==1){
+            printf("\n¡VICTORIA! Ya no quedan proyectos dañinos en el mundo.\n");
+            break;
+        }
+        if(estado==-1){
+            printf("\nDERROTA: la banda se quedo sin salud fisica.\n");
+            break;
+        }
+
+        menuTurno();
+        int opcion=leerEntero();
+        switch(opcion){
+            case 1:
+                evaluarProyectos(mapa, banda);
+                break;
+            case 2: {
+                int anterior=mapa->posicionBanda;
+                moverBanda(mapa, banda);
+                if(mapa->posicionBanda!=anterior){
+                    llegarAlLugar(mapa, banda);
+                }
+                break;
+            }
+            case 3:
+                mostrarBanda(banda);
+                break;
+            case 4: {
+                struct lugar* actual=obtenerLugar(mapa, mapa->posicionBanda);
+                if(actual!=NULL){
+                    mostrarBienestarLugar(actual);
+                }
+                mostrarBienestarMundo(mapa);
+                break;
+            }
+            case 5:
+                salir=1;
+                break;
+            default:
+                printf("Opcion invalida.\n");
+        }
+    }
 }
