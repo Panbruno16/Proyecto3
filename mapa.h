@@ -285,5 +285,21 @@ void viajar(struct mapa* mapa, struct banda* banda);
  */
 int contarIntegrantes(struct banda* banda);
 
+/**
+ * funcion para configurar el mundo con una cantidad de lugares y densidad de portales. 
+ */
+void configurarMundo(struct mapa* mapa);
+
+/**
+ * Funcion para guardar el estado del juego en un archivo. 
+ */
+void guardarPartida(struct mapa* mapa, struct banda* banda);
+
+/**
+ * Funcion para cargar el estado del juego desde un archivo. 
+ */
+int cargarPartida(struct mapa* mapa, struct banda* banda);
+
+
 
 #endif // MAPA_H

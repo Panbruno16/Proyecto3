@@ -1153,4 +1153,192 @@ int contarIntegrantes(struct banda* banda){
     return total;
 }
 
+void configurarMundo(struct mapa* mapa){
+    mapa->cantidadDeLugares=100+rand()%101;
+    int densidad[5]={2, 5, 10, 20, 35};
+    mapa->densidadDePortales=densidad[rand()%5];
+    printf("Mundo configurado con %d lugares y una densidad de portales de %d.\n", mapa->cantidadDeLugares, mapa->densidadDePortales);
 
+}
+
+void guardarPartida(struct mapa* mapa, struct banda* banda){
+    FILE* archivo =fopen("partida.txt", "w");
+    if(archivo==NULL){
+        printf("Error al guardar la partida\n");
+        return;
+    }
+    fprintf(archivo, "PORTALCRAFT1\n");
+    fprintf(archivo, "%d %d %d %d\n", mapa->cantidadDeLugares, mapa->densidadDePortales, mapa->posicionBanda, mapa->pesoTotalProyectos);
+    for(int i=0; i<mapa->cantidadDeLugares; i++){
+        for(int j=0; j<mapa->cantidadDeLugares; j++){
+            fprintf(archivo, "%d ", mapa->matrizPortales[i][j]);
+        }
+        fprintf(archivo, "\n");
+    }
+    struct lugar* actual=mapa->listaLugares;
+    while(actual!=NULL){
+        fprintf(archivo, "%s|%d\n", actual->nombre, actual->pesoInicialProyectos);
+        int k=0;
+        struct actor* actorActual=actual->listaDeActores;
+        while(actorActual!=NULL){
+            k++;
+            actorActual=actorActual->siguiente;
+        }
+        fprintf(archivo, "%d\n", k);
+        actorActual=actual->listaDeActores;
+        while(actorActual!=NULL){
+            fprintf(archivo, "%s|%d|%d\n", actorActual->nombre, actorActual->dannoMental, actorActual->dannoFisico);
+            actorActual=actorActual->siguiente;
+        }
+        k=0;
+        struct proyecto* proyectoActual=actual->listaDeProyectos;
+        while(proyectoActual!=NULL){
+            k++;
+            proyectoActual=proyectoActual->siguiente;
+        }
+        fprintf(archivo, "%d\n", k);
+        proyectoActual=actual->listaDeProyectos;
+        while(proyectoActual!=NULL){
+            fprintf(archivo, "%s|%d|%d|%d\n", proyectoActual->nombre, proyectoActual->dannoBienestar, proyectoActual->saludMentalRequerida, proyectoActual->lugarDestino);
+            proyectoActual=proyectoActual->siguiente;
+        }
+        k=0;
+        struct secundaria* secundariaActual=actual->listaDeSecundarias;
+        while(secundariaActual!=NULL){
+            k++;
+            secundariaActual=secundariaActual->siguiente;
+        }
+        fprintf(archivo, "%d\n", k);
+        secundariaActual=actual->listaDeSecundarias;
+        while(secundariaActual!=NULL){
+            fprintf(archivo, "%s|%d|%d|%d|%d\n", secundariaActual->nombre, secundariaActual->profesionRequerida, secundariaActual->recompensaMental, secundariaActual->recompensaFisica, secundariaActual->lugarDestino);
+            secundariaActual=secundariaActual->siguiente;
+        }
+    }
+    int m=0;
+    struct persona* personaActual=banda->integrantes;
+    while(personaActual!=NULL){
+        m++;
+        personaActual=personaActual->siguiente;
+    }
+    fprintf(archivo, "%d\n", m);
+    personaActual=banda->integrantes;
+    while(personaActual!=NULL){
+        fprintf(archivo, "%s|%s|%d|%d\n", personaActual->nombre, personaActual->profesion, personaActual->saludMental, personaActual->saludFisica);
+        int e=0;
+        struct emocion* emocionActual=personaActual->listaEmociones;
+        while(emocionActual!=NULL){
+            e++;
+            emocionActual=emocionActual->siguiente;
+        }
+        fprintf(archivo, "%d\n", e);
+        emocionActual=personaActual->listaEmociones;
+        while(emocionActual!=NULL){
+            fprintf(archivo, "%s|%d|%d\n", emocionActual->nombre, emocionActual->valor, emocionActual->esNegativa);
+            emocionActual=emocionActual->siguiente;
+        }
+        personaActual=personaActual->siguiente;
+    }
+    fprintf(archivo, "%d\n", banda->misionActual);
+    fclose(archivo);
+    printf("Partida guardada correctamente en partida.txt.\n");
+}
+
+int cargarPartida(struct mapa* mapa, struct banda* banda){
+    liberarMundo(mapa);
+    liberarBanda(banda);
+    mapa->cantidadDeLugares=0;
+    mapa->posicionBanda=0;
+    banda->misionActual=0;
+    
+    FILE* archivo=fopen("partida.txt", "r");
+    if(archivo==NULL){
+        printf("No hay partida guardada.\n");
+        return 0;
+    }
+    char cabecera[20];
+    if(fscanf(archivo, "%19s\n", cabecera)!=1){
+        printf("Archivo de partida corrupto.\n");
+        fclose(archivo);
+        return 0;
+    }
+    if(strcmp(cabecera, "PORTALCRAFT1")!=0){
+        printf("Archivo de partida corrupto.\n");
+        fclose(archivo);
+        return 0;
+    }
+    int n;
+    fscanf(archivo, " %d", &n);
+    if(n<1 || n>200){
+        printf("Archivo de partida corrupto.\n");
+        fclose(archivo);
+        return 0;
+    }
+    mapa->cantidadDeLugares=n;
+    fscanf(archivo, " %d", &mapa->densidadDePortales);
+    fscanf(archivo, " %d", &mapa->posicionBanda);
+    fscanf(archivo, " %d", &mapa->pesoTotalProyectos);
+    for(int i=0; i<n; i++){
+        for(int j=0; j<n; j++){
+            fscanf(archivo, " %d", &mapa->matrizPortales[i][j]);
+        }
+    }
+    struct lugar* ultimoLugar=NULL;
+    for(int paso=0; paso<n; paso++){
+        struct lugar* nuevoLugar=calloc(1, sizeof(struct lugar));
+        fscanf(archivo, " %49[^|]|%d\n", nuevoLugar->nombre, &nuevoLugar->pesoInicialProyectos);
+        int k;
+        fscanf(archivo, " %d", &k);
+        for(int j=0; j<k; j++){
+            struct actor* nuevoActor=calloc(1, sizeof(struct actor));
+            fscanf(archivo, " %49[^|]|%d|%d\n", nuevoActor->nombre, &nuevoActor->dannoMental, &nuevoActor->dannoFisico);
+            nuevoActor->siguiente=nuevoLugar->listaDeActores;
+            nuevoLugar->listaDeActores=nuevoActor;
+        }
+        fscanf(archivo, " %d", &k);
+        for(int j=0; j<k; j++){
+            struct proyecto* nuevoProyecto=calloc(1, sizeof(struct proyecto));
+            fscanf(archivo, " %49[^|]|%d|%d|%d\n", nuevoProyecto->nombre, &nuevoProyecto->dannoBienestar, &nuevoProyecto->saludMentalRequerida, &nuevoProyecto->lugarDestino);
+            nuevoProyecto->siguiente=nuevoLugar->listaDeProyectos;
+            nuevoLugar->listaDeProyectos=nuevoProyecto;
+        }
+        fscanf(archivo, " %d", &k);
+        for(int j=0; j<k; j++){
+            struct secundaria* nuevaSecundaria=calloc(1, sizeof(struct secundaria));
+            fscanf(archivo, " %49[^|]|%d|%d|%d|%d\n", nuevaSecundaria->nombre, &nuevaSecundaria->profesionRequerida, &nuevaSecundaria->recompensaMental, 
+                &nuevaSecundaria->recompensaFisica, &nuevaSecundaria->lugarDestino);
+            nuevaSecundaria->siguiente=nuevoLugar->listaDeSecundarias;
+            nuevoLugar->listaDeSecundarias=nuevaSecundaria;
+        }
+        if(ultimoLugar==NULL){
+            mapa->listaLugares=nuevoLugar;
+        }else{
+            ultimoLugar->siguiente=nuevoLugar;
+        }
+        ultimoLugar=nuevoLugar;
+        nuevoLugar->siguiente=NULL;
+    }
+    int m;
+    fscanf(archivo, " %d", &m);
+    for(int paso=0; paso<m; paso++){
+        struct persona* nuevaPersona=calloc(1, sizeof(struct persona));
+        fscanf(archivo, " %49[^|]|%49[^|]|%d|%d\n", nuevaPersona->nombre, nuevaPersona->profesion, 
+            &nuevaPersona->saludMental, &nuevaPersona->saludFisica);
+        nuevaPersona->listaEmociones=NULL;
+        int e;
+        fscanf(archivo, " %d", &e);
+        for(int j=0; j<e; j++){
+            struct emocion* nuevaEmocion=calloc(1, sizeof(struct emocion));
+            fscanf(archivo, " %29[^|]|%d|%d\n", nuevaEmocion->nombre, &nuevaEmocion->valor, &nuevaEmocion->esNegativa);
+            nuevaEmocion->siguiente=nuevaPersona->listaEmociones;
+            nuevaPersona->listaEmociones=nuevaEmocion;
+        }
+        nuevaPersona->siguiente=banda->integrantes;
+        banda->integrantes=nuevaPersona;
+    }
+    fscanf(archivo, " %d", &banda->misionActual);
+    fclose(archivo);
+    recalcularTotalesBanda(banda);
+    printf("Partida cargada correctamente desde partida.txt.\n");
+    return 1;
+}
