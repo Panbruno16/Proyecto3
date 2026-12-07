@@ -1,16 +1,200 @@
-nombre,profesionRequerida,recompensaMental,recompensaFisica
 Reparar el techo del albergue,Carpintero,15,10
-Taller de computación para jóvenes,Programador,18,5
-Atender heridos en la clínica,Enfermero,20,10
-Muestrear el río,Biologo,12,14
-Sembrar el huerto comunal,Agrologo,12,16
-Ordenar las cuentas de la junta,Contador,15,5
-Charla sobre ética en la plaza,Filosofo,20,4
-Arreglar la barda de la escuela,Albañil,10,18
-Clase de refuerzo escolar,Profesor,16,6
-Instalar el sistema de agua,Ingeniero,15,12
-Poda de los árboles del parque,Biologo,10,15
-Curar animales del refugio,Enfermero,18,9
-Capacitar en oficios,Albañil,12,14
-Contabilidad de la cooperativa,Contador,14,6
-Revisión del puente,Ingeniero,18,8
+Construir bancas para la plaza,Carpintero,12,13
+Arreglar los pupitres de la escuela,Carpintero,14,11
+Fabricar estantes para la biblioteca,Carpintero,13,10
+Reforzar el puente peatonal de madera,Carpintero,16,14
+Hacer puertas nuevas para el comedor,Carpintero,11,12
+Construir casitas para el refugio animal,Carpintero,17,11
+Reparar el escenario del centro cultural,Carpintero,14,13
+Instalar marcos de ventanas en la clínica,Carpintero,13,12
+Fabricar señalética de madera para el sendero,Carpintero,12,9
+Restaurar los muebles de la iglesia,Carpintero,15,10
+Construir composteras de madera para el huerto,Carpintero,13,14
+Arreglar la cerca del parque infantil,Carpintero,11,13
+Fabricar rampas de acceso para sillas de ruedas,Carpintero,19,12
+Reparar el piso de madera del salón comunal,Carpintero,14,15
+Construir juegos infantiles de madera,Carpintero,18,14
+Hacer cajas nido para aves del parque,Carpintero,16,8
+Reparar los portones del acopio,Carpintero,12,14
+Fabricar mesas para la feria del agricultor,Carpintero,13,13
+Dar taller básico de ebanistería a jóvenes,Carpintero,17,9
+Instalar el sistema de agua potable,Ingeniero,15,12
+Revisión estructural del puente viejo,Ingeniero,18,8
+Diseñar red de paneles solares en la escuela,Ingeniero,19,7
+Optimizar el riego por goteo del huerto,Ingeniero,16,10
+Evaluar riesgo de deslizamiento en el cerro,Ingeniero,20,11
+Reparar el generador eléctrico de la clínica,Ingeniero,17,12
+Planificar el drenaje pluvial del barrio,Ingeniero,18,9
+Instalar luminarias solares en la calle principal,Ingeniero,15,13
+Diseñar biodigestor para desechos orgánicos,Ingeniero,19,10
+Supervisar la construcción del muro de contención,Ingeniero,16,12
+Calibrar la bomba de agua del pozo comunal,Ingeniero,15,11
+Auditar el consumo eléctrico del salón comunal,Ingeniero,14,6
+Diseñar un puente colgante para la quebrada,Ingeniero,20,9
+Reparar la planta potabilizadora rural,Ingeniero,18,13
+Planificar la ruta de la nueva ciclovía,Ingeniero,16,8
+Instalar sistema de captación de agua de lluvia,Ingeniero,17,12
+Evaluar la seguridad de las gradas del estadio,Ingeniero,15,10
+Diseñar mejoras acústicas para el teatro,Ingeniero,16,7
+Reparar el sistema de ventilación del gimnasio,Ingeniero,14,11
+Dar asesoría técnica a la junta de desarrollo,Ingeniero,17,5
+Atender heridos en la clínica comunal,Enfermero,20,10
+Curar animales rescatados en el refugio,Enfermero,18,9
+Organizar campaña de vacunación infantil,Enfermero,19,8
+Tomar la presión arterial en el centro diurno,Enfermero,16,7
+Dar charla de primeros auxilios a vecinos,Enfermero,18,6
+Visitar adultos mayores encamados,Enfermero,20,11
+Controlar signos vitales en la feria de salud,Enfermero,15,9
+Abastecer y ordenar el botiquín escolar,Enfermero,14,8
+Asistir en parto de emergencia en zona rural,Enfermero,20,12
+Curar quemaduras leves tras incendio forestal,Enfermero,19,10
+Realizar pruebas rápidas de glucosa en la plaza,Enfermero,15,7
+Dar seguimiento a pacientes crónicos del barrio,Enfermero,18,9
+Capacitar a brigadistas en manejo de traumas,Enfermero,17,11
+Desinfectar y suturar heridas en jornada deportiva,Enfermero,16,10
+Organizar donación de sangre en el salón comunal,Enfermero,19,8
+Atender insolaciones en maratón benéfica,Enfermero,15,12
+Orientar sobre higiene y prevención de dengue,Enfermero,16,7
+Cuidar niños con fiebre en el albergue temporal,Enfermero,19,9
+Revisar nutrición básica en el comedor infantil,Enfermero,17,8
+Acompañar traslado de paciente en ambulancia,Enfermero,18,11
+Muestrear la calidad del agua del río,Biologo,12,14
+Poda sanitaria de los árboles del parque,Biologo,10,15
+Tratar con sanders,Biologo,1,20
+Identificar especies invasoras en el humedal,Biologo,15,13
+Monitorear nidos de tortugas en la costa,Biologo,17,14
+Realizar inventario de aves en el bosque local,Biologo,16,12
+Rescatar fauna silvestre atrapada en cerca,Biologo,18,13
+Analizar muestras de suelo tras deslave,Biologo,15,11
+Controlar plaga de insectos en la reserva,Biologo,14,12
+Crear mapa de biodiversidad del cantón,Biologo,18,9
+Dar caminata guiada sobre flora nativa,Biologo,16,11
+Rehabilitar mariposario en la escuela,Biologo,17,10
+Monitorear población de abejas meliponas,Biologo,16,11
+Evaluar impacto ambiental de nueva trocha,Biologo,19,10
+Recolectar semillas de árboles en peligro,Biologo,15,14
+Analizar proliferación de algas en la laguna,Biologo,16,12
+Instalar cámaras trampa para felinos,Biologo,17,15
+Limpiar microplásticos en el estero,Biologo,14,15
+Dar taller de compostaje y lombrices,Biologo,15,10
+Certificar árboles patrimoniales del pueblo,Biologo,17,9
+Sembrar el huerto comunal de hortalizas,Agrologo,12,15
+Diagnosticar plagas en cultivos de vecinos,Agrologo,15,11
+Preparar abono orgánico bocashi,Agrologo,13,14
+Diseñar rotación de cultivos para la cooperativa,Agrologo,17,9
+Recuperar suelos erosionados en la ladera,Agrologo,16,15
+Dar taller de injertos de árboles frutales,Agrologo,15,10
+Seleccionar semillas criollas resistentes,Agrologo,16,11
+Implementar barreras vivas contra el viento,Agrologo,14,14
+Analizar acidez del suelo en parcelas locales,Agrologo,15,10
+Crear vivero de plantas medicinales,Agrologo,17,12
+Asesorar sobre control biológico de hongos,Agrologo,16,9
+Planificar cosecha de agua para fincas secas,Agrologo,18,12
+Establecer sistema agroforestal con café,Agrologo,17,13
+Capacitar en hidroponía casera a familias,Agrologo,16,8
+Podar y fertilizar frutales del parque,Agrologo,12,14
+Evaluar pérdidas tras tormenta en sembradíos,Agrologo,15,12
+Organizar banco de semillas comunitario,Agrologo,18,9
+Diseñar jardín vertical en el comedor escolar,Agrologo,15,11
+Mejorar pasturas para pequeños ganaderos,Agrologo,14,13
+Dar charla sobre agricultura regenerativa,Agrologo,16,7
+Ordenar las cuentas de la junta de vecinos,Contador,15,5
+Llevar la contabilidad de la cooperativa,Contador,14,6
+Auditar los gastos del comité de deportes,Contador,17,4
+Preparar presupuesto para fiestas patronales,Contador,16,5
+Declarar impuestos de pequeña asociación,Contador,18,4
+Dar taller de finanzas personales a jóvenes,Contador,17,6
+Revisar facturas de materiales del acueducto,Contador,15,5
+Gestionar planilla de trabajadores comunales,Contador,16,5
+Elaborar balance anual del refugio animal,Contador,18,6
+Asesorar a emprendedores sobre costos,Contador,17,5
+Optimizar compras del comedor infantil,Contador,16,7
+Conciliar cuentas bancarias del asilo,Contador,15,4
+Crear fondo de emergencia para desastres,Contador,19,5
+Presentar informe financiero en asamblea,Contador,17,6
+Controlar inventario del centro de acopio,Contador,14,8
+Tramitar exoneraciones para la escuela,Contador,18,5
+Calcular punto de equilibrio de feria local,Contador,16,4
+Digitalizar recibos históricos de la asociación,Contador,13,6
+Evaluar viabilidad de crédito para huerto,Contador,17,5
+Auditar donaciones recibidas tras inundación,Contador,19,6
+Dar taller de computación para jóvenes,Programador,18,5
+Crear página web para la asociación comunal,Programador,17,4
+Configurar red wifi en la biblioteca pública,Programador,15,8
+Desarrollar app para reportar fugas de agua,Programador,20,5
+Reparar computadoras viejas de la escuela,Programador,16,9
+Automatizar registro de préstamos de libros,Programador,17,4
+Dar curso de seguridad digital a adultos mayores,Programador,19,5
+Crear base de datos para el refugio animal,Programador,16,4
+Configurar sistema de cobro en la feria,Programador,15,6
+Enseñar programación básica con bloques a niños,Programador,18,6
+Recuperar archivos perdidos de la clínica,Programador,19,4
+Montar servidor local para recursos educativos,Programador,17,7
+Desarrollar mapa interactivo de rutas de bus,Programador,18,5
+Limpiar virus de equipos del centro comunal,Programador,14,6
+Crear bot informativo sobre horarios de basura,Programador,16,4
+Programar sistema de turnos para el ebais,Programador,19,5
+Dar charla sobre prevención de estafas en línea,Programador,17,5
+Configurar cámaras de seguridad en el parque,Programador,15,9
+Diseñar plataforma para bolsa de empleo local,Programador,20,5
+Actualizar software de máquinas del laboratorio,Programador,14,7
+Dar charla sobre ética ciudadana en la plaza,Filosofo,20,4
+Moderar debate sobre el futuro del parque,Filosofo,18,5
+Organizar café filosófico en la biblioteca,Filosofo,19,4
+Facilitar resolución de conflicto entre vecinos,Filosofo,20,6
+Dar taller de pensamiento crítico a colegiales,Filosofo,18,5
+Escribir manifiesto de valores de la comunidad,Filosofo,17,4
+Dirigir cineforo sobre justicia social,Filosofo,16,5
+Acompañar duelo colectivo tras pérdida local,Filosofo,20,6
+Dar clase sobre filosofía ambiental y naturaleza,Filosofo,18,5
+Mediar en asamblea por uso de fondos públicos,Filosofo,19,6
+Organizar club de lectura de clásicos en el asilo,Filosofo,17,5
+Reflexionar sobre tecnología y comunidad,Filosofo,16,4
+Dar charla sobre empatía y convivencia,Filosofo,18,5
+Asesorar comité de ética de la cooperativa,Filosofo,17,4
+Facilitar círculo de diálogo juvenil,Filosofo,19,5
+Redactar código de convivencia del barrio,Filosofo,18,4
+Dar taller de argumentación y diálogo pacífico,Filosofo,17,5
+Promover cultura de paz en escuela conflictiva,Filosofo,20,6
+Organizar tertulia sobre historia e identidad,Filosofo,16,5
+Guiar taller sobre propósito de vida a mayores,Filosofo,19,4
+Arreglar la barda caída de la escuela,Albañil,10,15
+Capacitar en oficios de construcción a jóvenes,Albañil,14,13
+Construir aceras accesibles en el centro,Albañil,12,15
+Reparar grietas en paredes del salón comunal,Albañil,11,14
+Levantar muro de bloques para el acopio,Albañil,10,15
+Construir rampas de concreto en la clínica,Albañil,16,14
+Repellar y pintar fachada de la biblioteca,Albañil,13,13
+Hacer cunetas para evitar inundaciones en calle,Albañil,14,15
+Construir base de cemento para tanque de agua,Albañil,12,15
+Reparar escaleras dañadas del parque,Albañil,13,14
+Levantar caseta para parada de buses,Albañil,14,15
+Arreglar piso quebrado del comedor infantil,Albañil,12,14
+Construir jardineras de ladrillo en la plaza,Albañil,13,13
+Reforzar cimientos de casa afectada por lluvia,Albañil,17,15
+Construir parrillas de obra en área recreativa,Albañil,11,14
+Tapar baches peligrosos en camino vecinal,Albañil,13,15
+Hacer pilas de lavado para el albergue,Albañil,14,14
+Construir nicho para medidores de agua,Albañil,10,12
+Reparar techo de zinc y canoas de la iglesia,Albañil,13,15
+Construir muro perimetral del cementerio,Albañil,11,15
+Dar clase de refuerzo escolar en matemáticas,Profesor,16,6
+Alfabetizar adultos mayores en el salón comunal,Profesor,20,6
+Preparar estudiantes para exámenes de bachillerato,Profesor,18,5
+Organizar club de lectura infantil los sábados,Profesor,17,6
+Dar taller de redacción y ortografía a jóvenes,Profesor,16,5
+Enseñar inglés básico a comerciantes locales,Profesor,17,6
+Coordinar feria científica en la escuela rural,Profesor,18,8
+Dar tutorías de ciencias a alumnos rezagados,Profesor,16,5
+Organizar olimpiada de lógica y ajedrez,Profesor,17,6
+Capacitar a padres en técnicas de estudio,Profesor,16,5
+Dar clase de historia local en el museo,Profesor,15,6
+Enseñar español a migrantes de la comunidad,Profesor,19,6
+Crear material didáctico para niños con TDAH,Profesor,18,7
+Dirigir grupo de teatro escolar para festival,Profesor,17,8
+Dar taller de oratoria para líderes juveniles,Profesor,16,6
+Organizar maratón de cuentos en el parque,Profesor,15,7
+Apoyar con tareas en el comedor infantil,Profesor,18,6
+Dar curso de verano sobre educación ambiental,Profesor,17,8
+Preparar guía de estudio gratuita para el barrio,Profesor,16,5
+Evaluar nivel de lectura en niños de primaria,Profesor,15,6

@@ -1,3 +1,200 @@
 Parque eólico en La Cangreja,10,45,17
 Huerto comunitario,6,30,42
 Río limpio para El Guarco,8,50,5
+Parque eólico en La Cangreja,10,45,17
+Huerto comunitario,6,30,42
+Río limpio para El Guarco,8,50,5
+Reforestación del Cerro Chirripó,14,48,23
+Biblioteca móvil en Talamanca,4,25,39
+Clínica veterinaria en Desamparados,7,35,12
+Limpieza de playas en Jacó,9,40,31
+Paneles solares para la escuela de Nicoya,12,46,8
+Taller de robótica en Alajuela,5,28,19
+Puente peatonal en Sarapiquí,16,50,44
+Comedor infantil en Pavas,11,42,3
+Acueducto rural en Upala,18,49,27
+Cancha sintética para Limón,8,33,15
+Centro de acopio en Cartago,9,38,36
+Albergue de animales en Heredia,7,31,21
+Murales culturales en San José,3,15,1
+Huerto hidropónico en Liberia,6,29,48
+Sendero ecológico en Monteverde,11,44,14
+Escuelita de surf en Tamarindo,5,22,33
+Asilo de ancianos en Pérez Zeledón,13,47,29
+Rescate de abejas en Turrialba,8,36,41
+Parada de buses inteligente en Escazú,4,20,7
+Teatro comunitario en Grecia,6,27,18
+Planta potabilizadora en Guápiles,19,50,46
+Reforestación de manglares en Puntarenas,15,45,25
+Ciclovía segura en San Pedro,10,39,9
+Vivero forestal en San Carlos,7,32,38
+Casa de la cultura en San Ramón,6,26,16
+Limpieza de cauces en Aserrí,12,43,4
+Reparación de caminos en Acosta,17,48,30
+Parque infantil en Curridabat,5,24,11
+Centro de cómputo en Siquirres,9,37,43
+Campaña de esterilización en Tibás,6,30,2
+Monitoreo de tortugas en Tortuguero,14,46,49
+Techo digno para familias de Puriscal,18,49,22
+Mercado orgánico en Santa Ana,4,19,13
+Taller de costura en Palmares,5,23,35
+Guardería comunitaria en Goicoechea,11,41,6
+Conservación de nacientes en Poás,13,45,28
+Iluminación LED en Moravia,7,29,10
+Escuela de música en Naranjo,6,25,37
+Reciclaje electrónico en Belén,8,34,20
+Brigada contra incendios en Guanacaste,20,50,47
+Huerto escolar en Orotina,5,21,32
+Puente colgante en Zona de los Santos,15,47,24
+Refugio de aves en Caño Negro,12,44,50
+Feria del agricultor en Coronado,4,18,8
+Clínica dental móvil en Los Chiles,16,48,40
+Parques biosaludables en Santo Domingo,6,28,15
+Limpieza del río Torres,14,46,1
+Viviendas sostenibles en Corredores,19,50,34
+Centro de rehabilitación en Tres Ríos,13,45,17
+Reforestación urbana en Zapote,5,24,3
+Acuario educativo en Golfito,9,38,45
+Taller de carpintería en Zarcero,7,31,26
+Red de wifi gratuito en Cañas,8,35,39
+Protección de felinos en Osa,17,49,48
+Skatepark comunitario en Hatillo,9,36,2
+Planta de compostaje en Atenas,8,33,29
+Escuela de natación en Quepos,7,30,42
+Mantenimiento de alcantarillas en Alajuelita,15,47,5
+Jardín botánico en Paraíso,6,27,19
+Rescate de tradiciones en Barva,4,17,14
+Caminos vecinales en Buenos Aires,18,49,31
+Centro diurno para adultos mayores en Esparza,11,40,23
+Energía limpia para Isla Chira,16,48,49
+Taller de arte en La Sabana,3,14,1
+Control de erosión en Tilarán,13,44,36
+Gimnasio al aire libre en Rohrmoser,5,22,9
+Pozo de agua potable en Santa Cruz,17,50,44
+Biblioteca infantil en San Isidro,6,26,12
+Limpieza de arrecifes en Cahuita,14,45,47
+Mercado artesanal en Sarchí,5,23,21
+Alumbrado público en Parrita,10,39,33
+Refugio de perezosos en Puerto Viejo,11,42,46
+Huertos verticales en Pavas,7,31,4
+Centro de atención psicológica en Cartago,15,48,16
+Reforestación de cuenca en San Mateo,12,43,27
+Parque canino en Lindora,4,18,13
+Escuela de fútbol en Guácimo,6,28,41
+Saneamiento de aguas en Jacó,16,49,30
+Murales históricos en Liberia,4,19,38
+Taller de panadería en Turrubares,7,32,25
+Mirador turístico en Cervantes,8,35,18
+Rescate de perros callejeros en Desamparados,11,41,6
+Planta hidroeléctrica comunal en Dota,19,50,24
+Centro de idiomas en San Pedro,5,24,10
+Limpieza de playas en Manuel Antonio,9,37,43
+Vivero de corales en Golfo Dulce,15,46,50
+Cancha multiuso en Bagaces,8,33,35
+Reparación de escuela en Matina,14,45,45
+Taller de cerámica en Guaitil,5,21,39
+Acueducto comunal en Tarrazú,16,48,22
+Parque ecológico en La Uruca,9,36,2
+Brigada médica en Sixaola,18,50,48
+Centro de reciclaje en Heredia,7,30,15
+Senderos accesibles en Volcán Irazú,12,44,17
+Escuela de danza en Alajuela,5,22,19
+Protección de manatíes en Barra del Colorado,15,47,49
+Huerto comunitario en Santa Bárbara,6,27,14
+Puente vehicular en Hojancha,17,49,37
+Biblioteca comunitaria en Montes de Oca,4,20,9
+Limpieza del río Virilla,16,48,7
+Taller de mecánica en Pérez Zeledón,8,34,29
+Paneles solares en Isla Venado,13,45,42
+Centro juvenil en Paso Ancho,9,38,3
+Reforestación en Cerro de la Muerte,15,46,23
+Clínica de ojos móvil en San Carlos,12,43,36
+Parque recreativo en Tibás,5,23,11
+Saneamiento ambiental en Chomes,14,45,31
+Escuela de programación en Escazú,6,29,13
+Rescate de fauna en Sarapiquí,13,44,44
+Cancha de baloncesto en Limón,7,31,45
+Acopio de plásticos en Puntarenas,10,39,25
+Jardín de polinizadores en Curridabat,4,17,11
+Mantenimiento de puentes en Nandayure,16,48,38
+Comedor comunitario en León XIII,12,42,4
+Taller de música en San Ramón,5,24,18
+Protección de tortugas en Ostional,13,45,40
+Centro cultural en Grecia,6,26,20
+Albergue temporal en Upala,17,49,27
+Ciclovía recreativa en Cartago,8,33,16
+Huerto orgánico en Zarcero,5,22,26
+Limpieza de quebradas en Goicoechea,11,40,6
+Energía eólica en Tilarán,14,46,35
+Escuela de surf en Santa Teresa,6,28,33
+Centro de capacitación en Siquirres,9,37,43
+Reforestación de parques en San José,7,30,1
+Puente peatonal en Turrialba,15,47,41
+Vivero comunal en Poás,6,25,28
+Campaña de salud en Talamanca,18,50,47
+Parque de patinaje en Moravia,8,34,10
+Rescate de semillas criollas en Nicoya,7,31,39
+Planta de tratamiento en Santa Ana,16,48,13
+Taller de teatro en Heredia,4,19,15
+Caminos rurales en Coto Brus,19,50,34
+Centro de lectura en Palmares,5,21,21
+Limpieza de manglares en Quepos,13,44,42
+Gimnasio comunitario en Alajuelita,9,36,5
+Protección de aves en Monteverde,11,42,14
+Acueducto rural en Abangares,17,49,36
+Murales ecológicos en Zapote,4,18,3
+Escuela de arte en Naranjo,5,23,37
+Brigada de rescate en Golfito,18,50,48
+Huerto urbano en San Pedro,6,27,9
+Reparación de parque en Coronado,7,30,8
+Centro de reciclaje en Liberia,10,39,38
+Sendero interpretativo en Volcán Poás,11,41,28
+Comedor solidario en Hatillo,12,43,2
+Taller de artesanías en Boruca,6,26,32
+Iluminación solar en Puerto Jiménez,13,45,50
+Limpieza de playas en Dominical,9,37,31
+Centro de apoyo escolar en Tres Ríos,7,32,17
+Reforestación en Cerros de Escazú,14,46,7
+Puente rural en San Carlos,16,48,38
+Cancha de voleibol en Esparza,6,28,23
+Protección de ríos en San Mateo,12,43,27
+Biblioteca digital en Belén,5,24,20
+Albergue de mascotas en Santo Domingo,8,33,15
+Taller de huertos en Atenas,6,27,29
+Saneamiento en Barra del Tortuguero,17,49,49
+Parque infantil en Guadalupe,7,31,6
+Escuela de deportes en Guápiles,8,35,46
+Rescate arquitectónico en Cartago,10,39,16
+Vivero de árboles frutales en Orotina,6,25,32
+Centro comunitario en La Carpio,14,46,4
+Limpieza de costas en Playa Hermosa,9,36,39
+Taller de reciclaje en Aserrí,7,30,12
+Paneles solares en escuela de Corredores,13,45,34
+Ciclovía urbana en Alajuela,10,38,19
+Protección de nacientes en Dota,12,43,24
+Casa comunal en Los Chiles,15,47,40
+Jardín comunitario en Rohrmoser,4,19,9
+Brigada ambiental en Sarapiquí,14,45,44
+Escuela de música en Puriscal,6,28,22
+Mantenimiento de caminos en Acosta,16,48,30
+Centro de innovación en Heredia,8,34,15
+Limpieza del río Grande de Tárcoles,19,50,25
+Huerto escolar en Santa Cruz,5,22,39
+Puente peatonal en Matina,15,47,45
+Taller de pintura en San Ramón,4,20,18
+Refugio de vida silvestre en Osa,16,49,48
+Comedor comunitario en Pavas,11,41,3
+Reforestación en Zona de los Santos,13,44,24
+Parque biosaludable en Paraíso,6,27,17
+Acueducto en Isla Caballo,18,50,42
+Centro de acopio en Guácimo,9,37,41
+Escuela de surf en Nosara,6,29,40
+Limpieza de quebradas en Desamparados,12,42,6
+Taller de carpintería en Bagaces,8,33,35
+Protección de delfines en Drake,14,46,50
+Cancha sintética en Siquirres,9,36,43
+Vivero forestal en Cervantes,7,31,18
+Clínica móvil en Buenos Aires,17,49,31
+Murales comunitarios en Tibás,4,18,2
+Planta de compostaje en Barva,8,34,14
+Exterminio de plagas (Buhos sapo),20,50,46
