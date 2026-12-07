@@ -4,3 +4,197 @@ Policía corrupto,3,6
 Megacorporación verde,10,4
 DonaldoTrompas, 15, 10
 Stivonie, 7, 8
+Diluc,10,0
+Salta Montes,7,8
+Gyaru,6,9
+Zopi Lote, 2,1
+Cooper,5,6
+Furina,3,0
+Pou,3,4
+Tom,3,3
+Jerry,6,7
+Miyabi,7,6
+Sander,4,3
+Teto,10,10
+Aldo,1,1
+Pepe,3,3
+Nononshark,4,4
+TTT,3,3
+Wirdow,4,7
+Shermie,4,5
+Vanessa,5,5
+Varesa,10,10
+Boff,4,4
+Kof,9,8
+King Cobra,2,1
+Hiyori,4,1
+Nahomy,3,4
+El niño del maíz,4,7
+El "En la calle",6,1
+Codigo Amarillo,7,8
+Eskeletastico,6,7
+Ducke,3,3
+Pan Bruno,4,4
+DD,2,2
+Neru,1,1
+Miku,7,7
+Yamsha,8,2
+Gumi,3,0
+Leandro,,9,8
+Mateo,7,3
+Sofía,12,9
+Santiago,4,1
+Valentina,15,6
+Miyabi,2,10
+Isabella,9,4
+Matías,11,8
+Camila,1,2
+Nicolás,14,5
+Valeria,6,7
+Pedro Pascal,8,3
+Luciana,13,9
+Diego,3,1
+Mariana,10,6
+Samuel,5,4
+Gabriela,15,10
+Daniel,7,2
+Victoria,2,8
+El Big Yahu,12,5
+Martina,9,1
+Lucas,4,7
+Natalia,11,3
+Gabriel,14,9
+Paula,1,6
+Tomás,6,4
+Ellen Joe,13,10
+Emiliano,8,2
+Andrea,3,8
+Martín,10,5
+Sara,15,1
+El Tilín,5,7
+Daniela,12,3
+Juan,2,9
+Elena,9,6
+Carlos,14,4
+Julieta,7,10
+Andrés,11,2
+Renata,4,8
+Keanu Reeves,1,5
+Mía,13,1
+José,6,7
+Catalina,8,3
+Luis,15,9
+Emilia,3,6
+Fernando,10,4
+Billy Kid,12,10
+Eduardo,5,2
+Regina,9,8
+Rodrigo,14,5
+Amanda,2,1
+Skibidi,7,7
+Bianca,11,3
+Ricardo,4,9
+Nicole,13,6
+Miguel,1,4
+Laura,8,10
+Henry Cavill,15,2
+Jimena,6,8
+Francisco,10,5
+Alejandra,3,1
+Rafael,12,7
+Antonella,5,3
+Pedro,14,9
+Carolina,9,6
+Manuel,2,4
+Adriana,11,10
+Chayanne,7,2
+Clara,13,8
+Pablo,4,5
+Melissa,15,1
+Raúl,8,7
+Diana,1,3
+Sergio,10,9
+Abril,6,6
+Burnice,12,4
+Julia,3,10
+Enrique,14,2
+Alicia,9,8
+Arturo,5,5
+Florencia,11,1
+Alberto,2,7
+Ariana,13,3
+Mario,7,9
+Fátima,15,6
+Alfredo,4,4
+El Pepe,8,10
+Roberto,10,2
+Paulina,1,8
+Gonzalo,12,5
+Zoe,6,1
+Guillermo,14,7
+Pilar,3,3
+Gustavo,9,9
+Teresa,11,6
+Ignacio,5,4
+Jane Doe,13,10
+Esteban,2,2
+Rafaela,15,8
+César,7,5
+Mónica,4,1
+Alonso,10,7
+Bárbara,12,3
+Bruno,8,9
+Inés,1,6
+Cristian,14,4
+Silvia,6,10
+Damián,3,2
+Verónica,9,8
+Ernesto,11,5
+Fabián,13,7
+Beatriz,2,3
+Gerardo,15,9
+Lorena,7,6
+Hugo,4,4
+Estefanía,10,10
+Iván,12,2
+Rocío,8,8
+Julián,1,5
+Karina,14,1
+Housho Marine,10,10
+Parra,1,1
+Fernanfloo,4,5
+peri,1,2
+pai,8,3
+chamo,4,4
+siri,4,5
+Natzuki,4,6
+Sayori,3,0
+Monika,3,10
+Yuri,4,9
+Dr.Mix,15,10
+Ruisu,3,8
+Yixi,6,6
+Steve,15,10
+Alex,2,2
+Evan,5,5
+Ronnova,7,7
+Paimon,2,6
+Tanya,15,10
+Sacarosa,6,6
+Starlin,10,10
+John F kennedy,15,10
+Luci,2,2
+rebecca,2,8
+Marine,4.3
+Albin,1,1
+Teodoro,2,7
+Simon,4,5
+Tencha,15,9
+Kazuma,5,9
+Aqua,13,1
+Megumin,14,1
+Darkness,12,8
+Teka,6,9
+Alex,12,7
+Ness,12,10
+Protomax,15,10
