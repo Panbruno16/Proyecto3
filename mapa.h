@@ -42,6 +42,7 @@ struct banda {
     int saludMentalBanda;
     int saludFisicaBanda;
     int misionActual;
+    int turnosTemporal;
     struct secundaria* listaSecundarias;
 };
 
@@ -50,6 +51,7 @@ struct persona {
     char profesion[50];
     int saludMental;
     int saludFisica;
+    int esTemporal;
     struct emocion* listaEmociones;
     struct persona* siguiente;
 };
@@ -248,11 +250,6 @@ void asignarSecundarias(struct mapa* mapa, struct banda* banda);
 void evaluarSecundarias(struct mapa* mapa, struct banda* banda);
 
 /**
- * Funcion que permite agregar a un cyuarto integrante a la banda, de manera aleatoria y se retira despues de unos turnos.
- */
-void eventoCuartoIntegrante(struct banda* banda);
-
-/**
  * Ejecuta un proyecto: el lider (mayor salud mental) paga, el proyecto se borra de su lugar de origen
  * y se recalculan los totales.
  */
@@ -320,6 +317,10 @@ void guardarPartida(struct mapa* mapa, struct banda* banda);
  */
 int cargarPartida(struct mapa* mapa, struct banda* banda);
 
+/**
+ * Funcion para hacer un evento del cuarto integrante.
+ */
+void eventoCuartoIntegrante(struct banda* banda);
 
 
 #endif // MAPA_H

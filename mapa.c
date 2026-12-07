@@ -693,17 +693,15 @@ void llegarAlLugar(struct mapa* mapa, struct banda* banda){
                 aceptadas++;
                 if(proyectoActual->lugarDestino==mapa->posicionBanda){
                     if(hay==0){
-                    printf("\n Mision(es) que puedes ejecutar en el lugar actual:\n");
-                    hay=1;
+                        printf("\n Mision(es) que puedes ejecutar en el lugar actual: \n");
+                        hay=1;
+                    }
+                    printf("    - %s (origen: %s, requiere salud mental: %d)\n", proyectoActual->nombre, lugarActual->nombre, proyectoActual->saludMentalRequerida);
                 }
-                printf("  - %s (origen: %s, requiere salud mental: %d)\n", proyectoActual->nombre,lugarActual->nombre, proyectoActual->saludMentalRequerida);
-                
-                }
-                proyectoActual=proyectoActual->siguiente;
             }
+            proyectoActual=proyectoActual->siguiente;
         }
-            lugarActual=lugarActual->siguiente;
-        
+        lugarActual=lugarActual->siguiente;
     }
     if(hay==0){
         if(aceptadas>0){
@@ -1555,3 +1553,96 @@ int cargarPartida(struct mapa* mapa, struct banda* banda){
     printf("Partida cargada correctamente desde partida.txt.\n");
     return 1;
 }
+
+void eventoCuartoIntegrante(struct banda* banda){
+    struct persona* temporal=banda->integrantes;
+    while(temporal!=NULL && temporal->esTemporal!=1){
+        temporal=temporal->siguiente;
+    }
+    if(temporal!=NULL){
+        banda->turnosTemporal=banda->turnosTemporal-1;
+        if(banda->turnosTemporal<=0){
+            printf("\n%s se despide de la banda. See you later!\n", temporal->nombre );
+            if(banda->integrantes==temporal){
+                banda->integrantes=temporal->siguiente;
+            }else{
+                struct persona* anterior=banda->integrantes;
+                while(anterior!=NULL && anterior->siguiente!=temporal){
+                    anterior=anterior->siguiente;
+                }
+                if(anterior!=NULL){
+                    anterior->siguiente=temporal->siguiente;
+                }
+            }
+            struct emocion* emocion=temporal->listaEmociones;
+            while(emocion!=NULL){
+                struct emocion* sigEmocion=emocion->siguiente;
+                free(emocion);
+                emocion=sigEmocion;
+            }
+            free(temporal);
+            recalcularTotalesBanda(banda);
+        }else{
+            printf("\n%s (temporal) se ira en %d turno(s).\n", temporal->nombre, banda->turnosTemporal);
+        }
+        return;
+    }
+    if(contarIntegrantes(banda)!=3){
+        return;
+    }
+    if(rand()%100>=10){
+        return;
+    }
+    struct persona* nuevo = calloc(1, sizeof(struct persona));
+    strcpy(nuevo->nombre, "Viajero");
+    char nombreProfesion[10][50];
+    int totalProfesiones=0;
+    FILE* archivo = fopen("profesiones.txt", "r");
+    if(archivo!=NULL){
+        char linea[50];
+        while(fgets(linea, 50, archivo)!=NULL &&totalProfesiones<10){
+            linea[strcspn(linea, "\n")]=0;
+            if(strlen(linea)>0){
+                strcpy(nombreProfesion[totalProfesiones], linea);
+                totalProfesiones++;
+            }
+        }
+        fclose(archivo);
+    }
+    if(totalProfesiones>0){
+        strcpy(nuevo->profesion, nombreProfesion[rand()%totalProfesiones]);
+    }else{
+        strcpy(nuevo->profesion, banda->integrantes->profesion);
+    }
+    asignarEmociones(nuevo);
+    nuevo->saludMental=calcularSaludMental(nuevo);
+    nuevo->saludFisica=50+rand()%51;
+    nuevo->esTemporal=1;
+    nuevo->siguiente=banda->integrantes;
+    banda->integrantes=nuevo;
+
+    printf("\n Ha llegado un viajero! %s (%s) quiere unirse a la trillada por un tiempo.\n", nuevo->nombre, nuevo->profesion);
+    printf("¿Aceptar a %s? (1= si, 0 = no): ", nuevo->nombre);
+    int respuesta;
+    if(scanf("%d", &respuesta)!=1){
+        int c;
+        while((c=getchar())!='\n'&&c!=EOF){}
+        respuesta=0;
+    }
+    if(respuesta!=1){
+        printf("Siguio su camino ninja\n");
+        struct emocion* emocion=nuevo->listaEmociones;
+        while(emocion!=NULL){
+            struct emocion* sigEmocion=emocion->siguiente;
+            free(emocion);
+            emocion=sigEmocion;
+        }
+        banda->integrantes=nuevo->siguiente;
+        free(nuevo);
+    }else{
+        banda->turnosTemporal=5;
+        recalcularTotalesBanda(banda);
+        printf("Bienvenido al team, se ira en algun momento.\n");
+    }
+}
+

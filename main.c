@@ -22,7 +22,6 @@ int main() {
 
     while(!terminar){
         menu();
-        printf("Opcion: ");
         int opcion=leerEntero();
 
         if(opcion==1){
@@ -112,14 +111,19 @@ static void jugar(struct mapa* mapa, struct banda* banda){
             break;
         }
 
+        
         menuTurno();
         int opcion=leerEntero();
         switch(opcion){
             case 1:
-                evaluarProyectos(mapa, banda);
-                break;
+            evaluarProyectos(mapa, banda);
+            break;
             case 2: {
+                int posicionAntes=mapa->posicionBanda;
                 viajar(mapa, banda);
+                if(mapa->posicionBanda!=posicionAntes){
+                    eventoCuartoIntegrante(banda);
+                }
                 break;
             }
             case 3:
