@@ -111,7 +111,11 @@ static void jugar(struct mapa* mapa, struct banda* banda){
             break;
         }
 
-        
+        if(eventoConductor(mapa)){
+            llegarAlLugar(mapa,banda);
+            eventoCuartoIntegrante(banda);
+        }
+
         menuTurno();
         int opcion=leerEntero();
         switch(opcion){

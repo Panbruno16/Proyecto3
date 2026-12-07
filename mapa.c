@@ -1434,7 +1434,7 @@ void guardarPartida(struct mapa* mapa, struct banda* banda){
     fprintf(archivo, "%d\n", m);
     personaActual=banda->integrantes;
     while(personaActual!=NULL){
-        fprintf(archivo, "%s|%s|%d|%d\n", personaActual->nombre, personaActual->profesion, personaActual->saludMental, personaActual->saludFisica);
+        fprintf(archivo, "%s|%s|%d|%d|%d\n", personaActual->nombre, personaActual->profesion, personaActual->saludMental, personaActual->saludFisica, personaActual->esTemporal);
         int e=0;
         struct emocion* emocionActual=personaActual->listaEmociones;
         while(emocionActual!=NULL){
@@ -1450,6 +1450,7 @@ void guardarPartida(struct mapa* mapa, struct banda* banda){
         personaActual=personaActual->siguiente;
     }
     fprintf(archivo, "%d\n", banda->misionActual);
+    fprintf(archivo, "%d\n", banda->turnosTemporal);
     fclose(archivo);
     printf("Partida guardada correctamente en partida.txt.\n");
 }
@@ -1533,8 +1534,8 @@ int cargarPartida(struct mapa* mapa, struct banda* banda){
     fscanf(archivo, " %d", &m);
     for(int paso=0; paso<m; paso++){
         struct persona* nuevaPersona=calloc(1, sizeof(struct persona));
-        fscanf(archivo, " %49[^|]|%49[^|]|%d|%d\n", nuevaPersona->nombre, nuevaPersona->profesion, 
-            &nuevaPersona->saludMental, &nuevaPersona->saludFisica);
+        fscanf(archivo, " %49[^|]|%49[^|]|%d|%d|%d\n", nuevaPersona->nombre, nuevaPersona->profesion, 
+            &nuevaPersona->saludMental, &nuevaPersona->saludFisica, &nuevaPersona->esTemporal);
         nuevaPersona->listaEmociones=NULL;
         int e;
         fscanf(archivo, " %d", &e);
@@ -1548,6 +1549,7 @@ int cargarPartida(struct mapa* mapa, struct banda* banda){
         banda->integrantes=nuevaPersona;
     }
     fscanf(archivo, " %d", &banda->misionActual);
+    fscanf(archivo, " %d", &banda->turnosTemporal);
     fclose(archivo);
     recalcularTotalesBanda(banda);
     printf("Partida cargada correctamente desde partida.txt.\n");
