@@ -44,7 +44,7 @@ Leandro el Déspota, 9, 8
 Mateo el Coronel de Hierro, 7, 3
 Sofía la Dama Sangrienta, 12, 9
 Santiago el Cruzado Negro, 4, 1
-Valentina la Conquistadora, 15, 6
+Valentina la Conquistadora, 12, 6
 Miyabi la Sombra Letal, 2, 10
 Isabella la Reina de Cenizas, 9, 4
 Matías el Carnicero, 11, 8
@@ -56,7 +56,7 @@ Luciana la Comandante Suprema, 13, 9
 Diego el Errante, 3, 1
 Mariana la Jefa del Clan, 10, 6
 Samuel el Profeta Loco, 5, 4
-Gabriela la Invicta, 15, 10
+Gabriela la Invicta, 5, 10
 Daniel el Caza-Mutantes, 7, 2
 Victoria la Implacable, 2, 8
 El Big Yahu, 12, 5
@@ -70,7 +70,7 @@ Ellen Joe, 13, 10
 Emiliano el Generalísimo, 8, 2
 Andrea la Bruja del Páramo, 3, 8
 Martín el Señor de la Pólvora, 10, 5
-Sara la Exterminadora, 15, 1
+Sara la Exterminadora, 5, 1
 El Tilín, 5, 7
 Daniela la Regente, 12, 3
 Juan el Desollador, 2, 9
@@ -83,7 +83,7 @@ Keanu Reeves, 1, 5
 Mía la Bestia, 13, 1
 José el Capataz, 6, 7
 Catalina la Baronesa Roja, 8, 3
-Luis el Emperador del Yermo, 15, 9
+Luis el Emperador del Yermo, 5, 9
 Emilia la Cuervo Blanco, 3, 6
 Fernando el Inquisidor, 10, 4
 Billy Kid, 12, 10
@@ -110,7 +110,7 @@ Adriana la Suprema, 11, 10
 Chayanne el Inmortal, 7, 2
 Clara la Centinela, 13, 8
 Pablo el Bandido, 4, 5
-Melissa la Verduga, 15, 1
+Melissa la Verduga, 5, 1
 Raúl el Capitán de Sangre, 8, 7
 Diana la Cazadora, 1, 3
 Sergio el Dictador, 10, 9
@@ -124,21 +124,21 @@ Florencia la Dama del Caos, 11, 1
 Alberto el Traidor, 2, 7
 Ariana la Asesina, 13, 3
 Mario el Aplastador, 7, 9
-Fátima la Profetisa, 15, 6
+Fátima la Profetisa, 5, 6
 Alfredo el Guardián, 4, 4
 El Pepe, 8, 10
 Roberto el Comisario, 10, 2
 Paulina la Exiliada, 1, 8
 Gonzalo el Bárbaro, 12, 5
 Zoe la Sombra, 6, 1
-Guillermo el Destructor, 14, 7
+Guillermo el Destructor, 15, 17
 Pilar la Capitana, 3, 3
 Gustavo el Patriarca, 9, 9
 Teresa la Comandante, 11, 6
 Ignacio el Mercenario, 5, 4
 Jane Doe, 13, 10
 Esteban el Renegado, 2, 2
-Rafaela la Emperatriz, 15, 8
+Rafaela la Emperatriz, 5, 8
 César el Autócrata, 7, 5
 Mónica la Saqueadora, 4, 1
 Alonso el Señor de las Bestias, 10, 7
@@ -152,7 +152,7 @@ Verónica la Tirana, 9, 8
 Ernesto el Coronel, 11, 5
 Fabián el Cazador, 13, 7
 Beatriz la Superviviente, 2, 3
-Gerardo el Supremo, 15, 9
+Gerardo el Supremo, 5, 9
 Lorena la Guerrillera, 7, 6
 Hugo el Chacal, 4, 4
 Estefanía la Invencible, 10, 10
@@ -174,17 +174,17 @@ Yuri la Coleccionista de Cuchillos, 4, 9
 Dr.Mix el Alquimista Loco, 15, 10
 Ruisu el Sicario, 3, 8
 Yixi la Mercader de Guerra, 6, 6
-Steve el Constructor de Imperios, 15, 10
+Steve el Constructor de Imperios, 10, 10
 Alex el Vagabundo, 2, 2
 Evan el Sobreviviente, 5, 5
 Ronnova la Diosa de la Muerte, 7, 7
 Paimon la Ración de Emergencia, 2, 6
-Tanya la Demonio del Rin, 15, 10
+Tanya la Demonio del Rin, 10, 10
 Sacarosa la Mutágena, 6, 6
 Starlin el Dictador de Hierro, 10, 10
 John F kennedy, 15, 10
 Luci la Caída, 2, 2
-Rebecca la Gatillo Fácil, 2, 8
+Rebecca la Gatilla Fácil, 2, 8
 Marine la Corsaria, 4, 3
 Albin el Olvidado, 1, 1
 Teodoro el Viejo del Páramo, 2, 7
