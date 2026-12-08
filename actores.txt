@@ -3,198 +3,198 @@ Empresario sin escrúpulos,8,2
 Policía corrupto,3,6
 Megacorporación verde,10,4
 DonaldoTrompas, 15, 10
-Stivonie, 7, 8
-Diluc,10,0
-Salta Montes,7,8
-Gyaru,6,9
-Zopi Lote, 2,1
-Cooper,5,6
-Furina,3,0
-Pou,3,4
-Tom,3,3
-Jerry,6,7
-Miyabi,7,6
-Sander,4,3
-Teto,10,10
-Aldo,1,1
-Pepe,3,3
-Nononshark,4,4
-TTT,3,3
-Wirdow,4,7
-Shermie,4,5
-Vanessa,5,5
-Varesa,10,10
-Boff,4,4
-Kof,9,8
-King Cobra,2,1
-Hiyori,4,1
-Nahomy,3,4
-El niño del maíz,4,7
-El "En la calle",6,1
-Codigo Amarillo,7,8
-Eskeletastico,6,7
-Ducke,3,3
-Pan Bruno,4,4
-DD,2,2
-Neru,1,1
-Miku,7,7
-Yamsha,8,2
-Gumi,3,0
-Leandro,,9,8
-Mateo,7,3
-Sofía,12,9
-Santiago,4,1
-Valentina,15,6
-Miyabi,2,10
-Isabella,9,4
-Matías,11,8
-Camila,1,2
-Nicolás,14,5
-Valeria,6,7
-Pedro Pascal,8,3
-Luciana,13,9
-Diego,3,1
-Mariana,10,6
-Samuel,5,4
-Gabriela,15,10
-Daniel,7,2
-Victoria,2,8
-El Big Yahu,12,5
-Martina,9,1
-Lucas,4,7
-Natalia,11,3
-Gabriel,14,9
-Paula,1,6
-Tomás,6,4
-Ellen Joe,13,10
-Emiliano,8,2
-Andrea,3,8
-Martín,10,5
-Sara,15,1
-El Tilín,5,7
-Daniela,12,3
-Juan,2,9
-Elena,9,6
-Carlos,14,4
-Julieta,7,10
-Andrés,11,2
-Renata,4,8
-Keanu Reeves,1,5
-Mía,13,1
-José,6,7
-Catalina,8,3
-Luis,15,9
-Emilia,3,6
-Fernando,10,4
-Billy Kid,12,10
-Eduardo,5,2
-Regina,9,8
-Rodrigo,14,5
-Amanda,2,1
-Skibidi,7,7
-Bianca,11,3
-Ricardo,4,9
-Nicole,13,6
-Miguel,1,4
-Laura,8,10
-Henry Cavill,15,2
-Jimena,6,8
-Francisco,10,5
-Alejandra,3,1
-Rafael,12,7
-Antonella,5,3
-Pedro,14,9
-Carolina,9,6
-Manuel,2,4
-Adriana,11,10
-Chayanne,7,2
-Clara,13,8
-Pablo,4,5
-Melissa,15,1
-Raúl,8,7
-Diana,1,3
-Sergio,10,9
-Abril,6,6
-Burnice,12,4
-Julia,3,10
-Enrique,14,2
-Alicia,9,8
-Arturo,5,5
-Florencia,11,1
-Alberto,2,7
-Ariana,13,3
-Mario,7,9
-Fátima,15,6
-Alfredo,4,4
-El Pepe,8,10
-Roberto,10,2
-Paulina,1,8
-Gonzalo,12,5
-Zoe,6,1
-Guillermo,14,7
-Pilar,3,3
-Gustavo,9,9
-Teresa,11,6
-Ignacio,5,4
-Jane Doe,13,10
-Esteban,2,2
-Rafaela,15,8
-César,7,5
-Mónica,4,1
-Alonso,10,7
-Bárbara,12,3
-Bruno,8,9
-Inés,1,6
-Cristian,14,4
-Silvia,6,10
-Damián,3,2
-Verónica,9,8
-Ernesto,11,5
-Fabián,13,7
-Beatriz,2,3
-Gerardo,15,9
-Lorena,7,6
-Hugo,4,4
-Estefanía,10,10
-Iván,12,2
-Rocío,8,8
-Julián,1,5
-Karina,14,1
-Housho Marine,10,10
-Parra,1,1
-Fernanfloo,4,5
-peri,1,2
-pai,8,3
-chamo,4,4
-siri,4,5
-Natzuki,4,6
-Sayori,3,0
-Monika,3,10
-Yuri,4,9
-Dr.Mix,15,10
-Ruisu,3,8
-Yixi,6,6
-Steve,15,10
-Alex,2,2
-Evan,5,5
-Ronnova,7,7
-Paimon,2,6
-Tanya,15,10
-Sacarosa,6,6
-Starlin,10,10
-John F kennedy,15,10
-Luci,2,2
-rebecca,2,8
-Marine,4.3
-Albin,1,1
-Teodoro,2,7
-Simon,4,5
-Tencha,15,9
-Kazuma,5,9
-Aqua,13,1
-Megumin,14,1
-Darkness,12,8
-Teka,6,9
-Alex,12,7
-Ness,12,10
-Protomax,15,10
+Stivonie el Saqueador, 7, 8
+Diluc el Incinerador, 10, 0
+Salta Montes, 7, 8
+Gyaru la Despiadada, 6, 9
+Zopi Lote, 2, 1
+Cooper el Carroñero, 5, 6
+Furina la Tirana del Abismo, 3, 0
+Pou el Devorador, 3, 4
+Tom el Sanguinario, 3, 3
+Jerry el Verdugo, 6, 7
+Miyabi la Cuchilla Helada, 7, 6
+Sander el Usurpador, 4, 3
+Teto la Emperatriz del Caos, 10, 10
+Aldo el Miserable, 1, 1
+Pepe el Caudillo, 3, 3
+Nononshark el Terror de los Mares, 4, 4
+TTT el Autómata Supremo, 3, 3
+Wirdow el Inquisidor, 4, 7
+Shermie la Azotadora, 4, 5
+Vanessa la Víbora, 5, 5
+Varesa la Aplastacráneos, 10, 10
+Boff el Chatarra, 4, 4
+Kof el Señor de la Guerra, 9, 8
+King Cobra, 2, 1
+Hiyori la Cuervo, 4, 1
+Nahomy la Impía, 3, 4
+El niño del maíz, 4, 7
+El "En la calle", 6, 1
+Codigo Amarillo, 7, 8
+Eskeletastico el Señor de los Huesos, 6, 7
+Ducke el Mercenario, 3, 3
+Pan Bruno, 4, 4
+DD el Aniquilador, 2, 2
+Neru la Desterrada, 1, 1
+Miku la Voz del Yermo, 7, 7
+Yamsha el Cicatriz, 8, 2
+Gumi la Toxina, 3, 0
+Leandro el Déspota, 9, 8
+Mateo el Coronel de Hierro, 7, 3
+Sofía la Dama Sangrienta, 12, 9
+Santiago el Cruzado Negro, 4, 1
+Valentina la Conquistadora, 15, 6
+Miyabi la Sombra Letal, 2, 10
+Isabella la Reina de Cenizas, 9, 4
+Matías el Carnicero, 11, 8
+Camila la Sobreviviente, 1, 2
+Nicolás el Puño de Acero, 14, 5
+Valeria la Traidora, 6, 7
+Pedro Pascal, 8, 3
+Luciana la Comandante Suprema, 13, 9
+Diego el Errante, 3, 1
+Mariana la Jefa del Clan, 10, 6
+Samuel el Profeta Loco, 5, 4
+Gabriela la Invicta, 15, 10
+Daniel el Caza-Mutantes, 7, 2
+Victoria la Implacable, 2, 8
+El Big Yahu, 12, 5
+Martina la Opresora, 9, 1
+Lucas el Chacal, 4, 7
+Natalia la Ejecutora, 11, 3
+Gabriel el Arcángel Caído, 14, 9
+Paula la Víctima, 1, 6
+Tomás el Artillero, 6, 4
+Ellen Joe, 13, 10
+Emiliano el Generalísimo, 8, 2
+Andrea la Bruja del Páramo, 3, 8
+Martín el Señor de la Pólvora, 10, 5
+Sara la Exterminadora, 15, 1
+El Tilín, 5, 7
+Daniela la Regente, 12, 3
+Juan el Desollador, 2, 9
+Elena la Dama de Hierro, 9, 6
+Carlos el Caudillo del Norte, 14, 4
+Julieta la Arpía, 7, 10
+Andrés el Jinete del Apocalipsis, 11, 2
+Renata la Renegada, 4, 8
+Keanu Reeves, 1, 5
+Mía la Bestia, 13, 1
+José el Capataz, 6, 7
+Catalina la Baronesa Roja, 8, 3
+Luis el Emperador del Yermo, 15, 9
+Emilia la Cuervo Blanco, 3, 6
+Fernando el Inquisidor, 10, 4
+Billy Kid, 12, 10
+Eduardo el Cuervo, 5, 2
+Regina la Soberana, 9, 8
+Rodrigo el Mata-Orcos, 14, 5
+Amanda la Paria, 2, 1
+Skibidi el Mutante, 7, 7
+Bianca la Valkiria, 11, 3
+Ricardo el Corsario, 4, 9
+Nicole la Destructora, 13, 6
+Miguel el Mendigo de Guerra, 1, 4
+Laura la Furia, 8, 10
+Henry Cavill, 15, 2
+Jimena la Sicaria, 6, 8
+Francisco el Mariscal, 10, 5
+Alejandra la Fugitiva, 3, 1
+Rafael el Gobernador, 12, 7
+Antonella la Hiena, 5, 3
+Pedro el Tirano, 14, 9
+Carolina la Condesa del Óxido, 9, 6
+Manuel el Chatarrero, 2, 4
+Adriana la Suprema, 11, 10
+Chayanne el Inmortal, 7, 2
+Clara la Centinela, 13, 8
+Pablo el Bandido, 4, 5
+Melissa la Verduga, 15, 1
+Raúl el Capitán de Sangre, 8, 7
+Diana la Cazadora, 1, 3
+Sergio el Dictador, 10, 9
+Abril la Rebelde, 6, 6
+Burnice la Pirómana, 12, 4
+Julia la Venenosa, 3, 10
+Enrique el Conquistador, 14, 2
+Alicia la Reina de los Escombros, 9, 8
+Arturo el Rey Maldito, 5, 5
+Florencia la Dama del Caos, 11, 1
+Alberto el Traidor, 2, 7
+Ariana la Asesina, 13, 3
+Mario el Aplastador, 7, 9
+Fátima la Profetisa, 15, 6
+Alfredo el Guardián, 4, 4
+El Pepe, 8, 10
+Roberto el Comisario, 10, 2
+Paulina la Exiliada, 1, 8
+Gonzalo el Bárbaro, 12, 5
+Zoe la Sombra, 6, 1
+Guillermo el Destructor, 14, 7
+Pilar la Capitana, 3, 3
+Gustavo el Patriarca, 9, 9
+Teresa la Comandante, 11, 6
+Ignacio el Mercenario, 5, 4
+Jane Doe, 13, 10
+Esteban el Renegado, 2, 2
+Rafaela la Emperatriz, 15, 8
+César el Autócrata, 7, 5
+Mónica la Saqueadora, 4, 1
+Alonso el Señor de las Bestias, 10, 7
+Bárbara la Salvaje, 12, 3
+Bruno el Coloso, 8, 9
+Inés la Fantasma, 1, 6
+Cristian el Opresor, 14, 4
+Silvia la Viuda Negra, 6, 10
+Damián el Despiadado, 3, 2
+Verónica la Tirana, 9, 8
+Ernesto el Coronel, 11, 5
+Fabián el Cazador, 13, 7
+Beatriz la Superviviente, 2, 3
+Gerardo el Supremo, 15, 9
+Lorena la Guerrillera, 7, 6
+Hugo el Chacal, 4, 4
+Estefanía la Invencible, 10, 10
+Iván el Terrible, 12, 2
+Rocío la Tormenta, 8, 8
+Julián el Parias, 1, 5
+Karina la Fiera, 14, 1
+Housho Marine, 10, 10
+Parra el Carroñero, 1, 1
+Fernanfloo el Loco del Yermo, 4, 5
+Peri el Ratón de Alcantarilla, 1, 2
+Pai el Señor del Crimen, 8, 3
+Chamo el Bandolero, 4, 4
+Siri la Inteligencia Suprema, 4, 5
+Natzuki la Desquiciada, 4, 6
+Sayori la Condenada, 3, 0
+Monika la Manipuladora, 3, 10
+Yuri la Coleccionista de Cuchillos, 4, 9
+Dr.Mix el Alquimista Loco, 15, 10
+Ruisu el Sicario, 3, 8
+Yixi la Mercader de Guerra, 6, 6
+Steve el Constructor de Imperios, 15, 10
+Alex el Vagabundo, 2, 2
+Evan el Sobreviviente, 5, 5
+Ronnova la Diosa de la Muerte, 7, 7
+Paimon la Ración de Emergencia, 2, 6
+Tanya la Demonio del Rin, 15, 10
+Sacarosa la Mutágena, 6, 6
+Starlin el Dictador de Hierro, 10, 10
+John F kennedy, 15, 10
+Luci la Caída, 2, 2
+Rebecca la Gatillo Fácil, 2, 8
+Marine la Corsaria, 4, 3
+Albin el Olvidado, 1, 1
+Teodoro el Viejo del Páramo, 2, 7
+Simon el Perforador, 4, 5
+Tencha la Matriarca, 15, 9
+Kazuma el Saqueador, 5, 9
+Aqua la Diosa Inútil del Caos, 13, 1
+Megumin la Archidemonio de las Explosiones, 14, 1
+Darkness la Masoquista Blindada, 12, 8
+Teka el Señor de la Chatarra, 6, 9
+Alex el Conquistador, 12, 7
+Ness el Psíquico Supremo, 12, 10
+Protomax el Titán de Acero, 15, 10
