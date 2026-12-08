@@ -11,13 +11,13 @@
 #include <string.h>
 
 void menu(){
-    printf("\n##########################################\n");
-    printf("\n########### BIENVENIDO A PORTALCRAFT ###########\n");
-    printf("\n##########################################\n");
-    printf("1. Iniciar juego\n");
-    printf("2. Cargar juego\n");
-    printf("3. Salir\n");
-    printf("Opcion: ");
+    printf(C_AMARILLO "\n=========================================="C_RESET"\n" );
+    printf(C_CIAN C_BOLD"\n   #### BIENVENIDO A PORTALCRAFT #####"C_RESET"\n");
+    printf(C_AMARILLO "\n=========================================="C_RESET"\n" );
+    printf(C_CIAN "1. " C_BLANCO"Iniciar juego\n"C_RESET);
+    printf(C_CIAN"2. "C_BLANCO"Cargar juego\n"C_RESET);
+    printf(C_CIAN"3. "C_BLANCO"Salir\n"C_RESET);
+    printf(C_AMARILLO C_BOLD"Opcion: "C_RESET);
 }
 
 void generarMapa(struct mapa* mapa){
@@ -74,7 +74,7 @@ void crearLugares(struct mapa* mapa){
 
     FILE* archivo= fopen("lugares.txt", "r");
     if(archivo==NULL){
-        printf("Error al abrir el archivo lugares.txt");
+        printf(C_ROJO C_BOLD"Error "C_BLANCO"al abrir el archivo lugares.txt"C_RESET);
         printf("No se puede crear un mundo sin los lugares\n");
         mapa->cantidadDeLugares= 0;
         return;
@@ -109,7 +109,7 @@ void crearLugares(struct mapa* mapa){
     }
     fclose(archivo);
     if(contador < mapa->cantidadDeLugares){
-        printf("Advertencia: No se encontraron suficientes lugares en el archivo lugares.txt. Ajustando cantidad a %d.\n", contador);
+        printf(C_ROJO C_BOLD"Advertencia"C_BLANCO": No se encontraron suficientes lugares en el archivo lugares.txt. Ajustando cantidad a "C_AMARILLO"%d.\n\n"C_RESET, contador);
         mapa->cantidadDeLugares= contador;
     }
 }
@@ -117,7 +117,7 @@ void crearLugares(struct mapa* mapa){
 int leerCatalogoSecundarias(struct secundaria catalogo[], int capacidad){
     FILE* archivo=fopen("secundarias.txt", "r");
     if (archivo==NULL){
-        printf("Error al abrir las secundarias, no se pudo crear el mundo\n");
+        printf(C_ROJO C_BOLD"Error"C_BLANCO" al abrir las secundarias, no se pudo crear el mundo\n"C_RESET);
         return 0;
     }
     int total=0;
@@ -141,37 +141,54 @@ int leerCatalogoSecundarias(struct secundaria catalogo[], int capacidad){
     }
     fclose(archivo);
     if(total==0){
-        printf("No se encontraron secundarias validas.\n");
+        printf(C_AMARILLO C_BOLD"No se encontraron secundarias validas.\n"C_RESET);
     }
     return total; 
 }
 
 void asignarSecundarias(struct mapa* mapa, struct banda* banda){
-    struct secundaria catalogo[100];
-    int total=leerCatalogoSecundarias(catalogo, 100);
+    struct secundaria catalogo[250];
+    int total=leerCatalogoSecundarias(catalogo, 250);
     if(total==0){
-        printf("No hay tareas en secundarias.txt\n");
+        printf(C_ROJO "No hay tareas en secundarias.txt\n"C_RESET);
         return;
     }
     int asignadas=0;
     struct lugar* lugarActual= mapa->listaLugares;
     while(lugarActual != NULL){
-        if(rand()%100<50){
-            int validos[100];
-            int nv=0;
-            for(int i=0; i<total; i++){
-                struct persona* integrante= banda->integrantes;
-                while(integrante!=NULL){
-                    if(strcmp(integrante->profesion, catalogo[i].profesionRequerida)==0){
-                        validos[nv]=i;
-                        nv++;
-                        break;
-                    }
-                    integrante=integrante->siguiente;
+        int validos[250];
+        int nv=0;
+        for(int i=0; i<total; i++){
+            struct persona* integrante= banda->integrantes;
+            while(integrante!=NULL){
+                if(strcmp(integrante->profesion, catalogo[i].profesionRequerida)==0){
+                    validos[nv]=i;
+                    nv++;
+                    break;
                 }
+                integrante=integrante->siguiente;
             }
-            if(nv>0){
-                struct secundaria* elegido= &catalogo[validos[rand()%nv]];
+        }
+        if(nv>0){
+            int cantidad= 2+rand()%2;
+            if(cantidad>nv){
+                cantidad=nv;
+            }
+            int elegidos[3];
+            for (int c=0; c<cantidad;c++){
+                int idx;
+                int repetido;
+                do{
+                    idx=validos[rand()%nv];
+                    repetido=0;
+                    for(int j=0; j<c; j++){
+                        if(elegidos[j]==idx){
+                            repetido=1;
+                        }
+                    }
+                }while(repetido);
+                elegidos[c]=idx;
+                struct secundaria* elegido= &catalogo[idx];
                 struct secundaria* nuevo = calloc(1, sizeof(struct secundaria));
                 strcpy(nuevo->nombre, elegido->nombre);
                 strcpy(nuevo->profesionRequerida, elegido->profesionRequerida);
@@ -182,11 +199,12 @@ void asignarSecundarias(struct mapa* mapa, struct banda* banda){
                 asignadas++;
             }
         }
-        lugarActual= lugarActual->siguiente;
+    lugarActual= lugarActual->siguiente;
     }
-    printf("Se asignaron %d tareas secundarias en el mundo.\n", asignadas);
+    printf(C_VERDE C_BOLD"\n----Se asignaron tareas secundarias en el mundo.---\n"C_RESET);
 }
 
+//fUNCION SE USABA PARA MOSTRAR
 void mostrarResumenMundo(struct mapa* mapa){
     printf("Resumen del mundo generado:\n");
     printf("Cantidad de lugares: %d\n", mapa->cantidadDeLugares);
@@ -275,8 +293,8 @@ void crearBanda(struct banda* banda){
 
     FILE* archivo= fopen("profesiones.txt", "r");
     if(archivo==NULL){
-        printf("Error al abrir el archivo profesiones.txt");
-        printf("No se puede crear una banda sin profesiones\n");
+        printf(C_ROJO C_BOLD"Error" C_BLANCO" al abrir el archivo profesiones.txt");
+        printf(C_BLANCO C_BOLD"No se puede crear una banda sin profesiones\n");
         banda->integrantes= NULL;
         return;
     }else{
@@ -292,12 +310,12 @@ void crearBanda(struct banda* banda){
     }
 
     if(totalProfesiones==0){
-        printf("No se encontraron profesiones validas en el archivo profesiones.txt\n");
+        printf(C_ROJO C_BOLD "\nNo se encontraron profesiones validas en el archivo profesiones.txt?\n\n");
         banda->integrantes= NULL;
         return;
     }
     if(totalProfesiones<3){
-        printf("Error: No hay suficientes profesiones para crear una banda completa.");
+        printf(C_ROJO C_BOLD"Error"C_BLANCO": No hay suficientes profesiones para crear una banda completa.");
         banda->integrantes= NULL;
         return;
     }
@@ -335,13 +353,13 @@ void crearBanda(struct banda* banda){
     banda->misionActual= 0;
     banda->listaSecundarias= NULL;
 
-    printf("Banda creada con 3 integrantes:\n");
+    printf(C_BLANCO C_BOLD"Banda creada con 3 integrantes:\n"C_RESET);
     struct persona* actual= banda->integrantes;
     while(actual != NULL){
-        printf(" - %s (Profesión: %s) | Salud mental: %d | Salud Fisica: %d\n", actual->nombre, actual->profesion, actual->saludMental, actual->saludFisica);
-        printf("Emociones: ");
+        printf(" - "C_AMARILLO C_BOLD"%s "C_BLANCO"("C_CIAN"Profesión"": "C_VERDE C_BOLD"%s"C_BLANCO") | "C_MAGENTA C_BOLD"Salud mental"": "C_BLANCO"%d"" | "C_VERDE C_BOLD"Salud Fisica"": "C_BLANCO"%d""\n"C_RESET, actual->nombre, actual->profesion, actual->saludMental, actual->saludFisica);
+        printf(C_BLANCO"Emociones"": "C_RESET);
         mostrarEmociones(actual);
-        printf("\n");
+        printf("\n\n");
         actual= actual->siguiente;
     }
 }
@@ -355,8 +373,8 @@ void asignarEmociones(struct persona* persona){
 
     FILE* archivo= fopen("emociones.txt", "r");
     if(archivo==NULL){
-        printf("Error al abrir el archivo emociones.txt");
-        printf("No se pueden asignar emociones sin el archivo\n");
+        printf(C_ROJO C_BOLD "Error"C_BLANCO C_BOLD" al abrir el archivo emociones.txt" C_RESET);
+        printf(C_AMARILLO"No se pueden asignar emociones sin el archivo\n"C_RESET);
         return;
     }
     char linea[30];
@@ -370,7 +388,7 @@ void asignarEmociones(struct persona* persona){
     fclose(archivo);
 
     if(totalEmociones==0){
-        printf("No se encontraron emociones validas en el archivo emociones.txt\n");
+        printf(C_AMARILLO"No se encontraron emociones validas en el archivo emociones.txt\n"C_RESET);
         return;
     }
     for(int i=0; i <totalEmociones; i++){
@@ -421,6 +439,62 @@ int calcularSaludMental(struct persona* persona){
     return salud;
 }
 
+void verProyectos(struct mapa* mapa, struct banda* banda){
+    printf(C_CIAN "\n================= MISIONES =================\n"C_RESET);
+    printf(C_CIAN"-- En curso (aceptadas) --"C_RESET"\n");
+    int aceptadas=0;
+    struct lugar* lugar=mapa->listaLugares;
+    while(lugar!=NULL){
+        struct proyecto* proyecto=lugar->listaDeProyectos;
+        while(proyecto!=NULL){
+            if(proyecto->aceptado==1){
+                struct lugar* destino= obtenerLugar(mapa, proyecto->lugarDestino);
+                int listo=0;
+                struct persona* persona=banda->integrantes;
+                while(persona!=NULL){
+                    if(persona->saludMental>=proyecto->saludMentalRequerida){
+                        listo=1;
+                    }
+                    persona=persona->siguiente;
+                }
+                printf(" - "C_AMARILLO"%s"C_RESET, proyecto->nombre);
+                printf(C_BLANCO"   %s -> %s | Requiere salud mental: %d -> "C_RESET, lugar->nombre, (destino!=NULL)? destino->nombre:"?", proyecto->saludMentalRequerida);
+                if(listo){
+                    printf(C_VERDE C_BOLD"[lista]"C_RESET"\n");
+                }else{
+                    printf(C_ROJO"[falta salud mental]"C_RESET"\n");
+                }
+                aceptadas++;
+            }
+            proyecto=proyecto->siguiente;
+        }
+        lugar=lugar->siguiente;
+    }
+    if(aceptadas==0){
+        printf(C_AMARILLO" - No hay ningun proyecto aceptado aun, viaja y acepta propuestas\n"C_RESET);
+    }
+    printf(C_CIAN "\n-- Propuestas pendientes en este lugar --" C_RESET "\n");
+    int pendientes=0;
+    struct lugar* aqui=obtenerLugar(mapa, mapa->posicionBanda);
+    if(aqui!=NULL){
+        struct proyecto* proyecto=aqui->listaDeProyectos;
+        while(proyecto!=NULL){
+            if(proyecto->aceptado==0){
+                struct lugar* destino =obtenerLugar(mapa, proyecto->lugarDestino);
+                printf(" - "C_AMARILLO "%s" C_BLANCO" (destino: %s | daño: %d | Requiere salud mental: %d)\n"C_RESET, proyecto->nombre,
+                (destino!=NULL)?destino->nombre:"?", proyecto->dannoBienestar, proyecto->saludMentalRequerida);
+                pendientes++;
+            }
+            proyecto=proyecto->siguiente;
+        }
+    }
+    if(pendientes==0){
+        printf(C_AMARILLO" - No tiene proyectos pendientes.\n"C_RESET);
+    }
+    printf(C_BLANCO"\n Total: %d en curso "C_CIAN"|"C_BLANCO" %d pendientes aqui\n"C_RESET, aceptadas, pendientes);
+     printf(C_CIAN "=============================================\n\n" C_RESET);
+}
+
 void mostrarEmociones(struct persona* persona){
     struct emocion* actual = persona->listaEmociones;
     if(actual==NULL){
@@ -428,10 +502,10 @@ void mostrarEmociones(struct persona* persona){
         return;
     }
     while(actual != NULL){
-        printf("[%s: %d, %s]",
+        printf(C_BLANCO"["C_AMARILLO"%s"C_BLANCO": "C_CIAN C_BOLD"%d"C_BLANCO", %s"C_BLANCO"]"C_RESET,
         actual->nombre,
         actual->valor,
-        actual->esNegativa == 1 ? "Negativa" : "Positiva");
+        actual->esNegativa == 1 ? C_ROJO"Negativa" : C_VERDE"Positiva");
         actual=actual->siguiente;
     }
 }
@@ -474,7 +548,7 @@ void calcularDijkstra(struct mapa* mapa, int origen, int distancia[], int anteri
 int leerCatalogoActores(struct actor catalogo[], int capacidad){
     FILE* archivo = fopen("actores.txt", "r");
     if(archivo==NULL){
-        printf("Error, no se pudo cargar actores. Se necesitan actores para poder crear el mapa.\n");
+        printf(C_ROJO C_BOLD"Error"C_BLANCO", no se pudo cargar actores. Se necesitan actores para poder crear el mapa.\n"C_RESET);
         return 0;
     }
     int total=0;
@@ -498,7 +572,7 @@ int leerCatalogoActores(struct actor catalogo[], int capacidad){
     }
     fclose(archivo);
     if(total==0){
-        printf("No se encontraron actores validos.\n");
+        printf(C_ROJO"No se encontraron actores validos.\n"C_RESET);
     }
     return total;
 }
@@ -507,7 +581,7 @@ void asignarActores(struct mapa* mapa){
     struct actor catalogo[100];
     int total=leerCatalogoActores(catalogo, 100);
     if(total==0){
-        printf("Sin catalogo, no se puede asignar los actores\n");
+        printf(C_ROJO"Sin catalogo, no se puede asignar los actores\n"C_RESET);
         return;
     }
     struct lugar* lugarActual=mapa->listaLugares;
@@ -557,7 +631,7 @@ void mostrarActores(struct mapa* mapa){
 int leerCatalogoProyectos(struct proyecto catalogo[], int capacidad){
     FILE* archivo=fopen("proyectos.txt", "r");
     if (archivo==NULL){
-        printf("Error al abrir los proyectos, no se pudo crear el mundo\n");
+        printf(C_ROJO"Error"C_BLANCO" al abrir los proyectos, no se pudo crear el mundo\n"C_RESET);
         return 0;
     }
     int total=0;
@@ -581,7 +655,7 @@ int leerCatalogoProyectos(struct proyecto catalogo[], int capacidad){
     }
     fclose(archivo);
     if(total==0){
-        printf("No se encontraron proyectos validos.\n");
+        printf(C_ROJO"No se encontraron proyectos validos.\n"C_RESET);
     }
     return total; 
 }
@@ -590,7 +664,7 @@ void asignarProyectos(struct mapa* mapa){
     struct proyecto catalogo[100];
     int total= leerCatalogoProyectos(catalogo, 100);
     if (total==0){
-        printf("Sin catalogo de proyectos, no se pudo crear el mundo\n");
+        printf(C_ROJO"Sin catalogo de proyectos, no se pudo crear el mundo\n"C_RESET);
         return;
     }
     struct lugar* lugarActual= mapa->listaLugares;
@@ -651,23 +725,23 @@ struct lugar* obtenerLugar(struct mapa* mapa, int posicion){
 void llegarAlLugar(struct mapa* mapa, struct banda* banda){
     struct lugar* lugar= obtenerLugar(mapa, mapa->posicionBanda);
     if(lugar==NULL){
-        printf("La banda esta en una posicion invalida del mundo\n");
+        printf(C_ROJO"La banda esta en una posicion invalida del mundo\n"C_RESET);
         return;
     }
-    printf("\n======================================\n");
-    printf("Has llegado a %s\n", lugar->nombre);
-    printf("======================================\n");
+    printf(C_AMARILLO"\n======================================\n"C_RESET);
+    printf(C_BLANCO C_BOLD"Has llegado a "C_VERDE C_BOLD"%s""\n"C_RESET, lugar->nombre);
+    printf(C_AMARILLO"======================================\n\n"C_RESET);
     atacarPorActores(mapa,banda);
     struct proyecto* proyectoActual=lugar->listaDeProyectos;
 
     while(proyectoActual!=NULL){
         if(proyectoActual->aceptado==1){
-            printf("\n Mision(es) aceptada(s): %s\n", proyectoActual->nombre);
-            printf("  Pendiente - viaja a %s para ejecutarla (opcion 1)\n", obtenerLugar(mapa, proyectoActual->lugarDestino)->nombre);
+            printf("\n\n --"C_BLANCO"Mision(es) "C_VERDE"aceptada(s): "C_AMARILLO"%s\n"C_RESET, proyectoActual->nombre);
+            printf("  "C_AMARILLO C_BOLD"Pendiente - viaja a "C_CIAN C_BOLD"%s para ejecutarla (opcion 1)\n"C_RESET, obtenerLugar(mapa, proyectoActual->lugarDestino)->nombre);
         }else{
-            printf("\n Propuesta: %s\n", proyectoActual->nombre);
-            printf("   Destino: %s | Requiere salud mental: %d | Daño causante: %d\n", obtenerLugar(mapa, proyectoActual->lugarDestino)->nombre, proyectoActual->saludMentalRequerida, proyectoActual->dannoBienestar);
-            printf("   -> ¿Aceptar mision? (1 = si, 0 = no): ");
+            printf("\n "C_VERDE"Propuesta"": "C_AMARILLO"%s\n"C_RESET, proyectoActual->nombre);
+            printf("   "C_VERDE"Destino"": "C_AMARILLO"%s"C_BLANCO" | "C_CIAN"Requiere salud mental"": "C_AMARILLO"%d"C_BLANCO" | "C_MAGENTA"Daño causante"": "C_AMARILLO"%d\n"C_RESET, obtenerLugar(mapa, proyectoActual->lugarDestino)->nombre, proyectoActual->saludMentalRequerida, proyectoActual->dannoBienestar);
+            printf("   -> "C_AMARILLO C_BOLD"¿Aceptar mision?"C_BLANCO" ("C_VERDE C_BOLD"1 = si"C_BLANCO", "C_ROJO C_BOLD"0 = no"C_BLANCO"): "C_RESET);
             int respuesta;
             if(scanf("%d", &respuesta)!=1){
                 int c;
@@ -676,9 +750,9 @@ void llegarAlLugar(struct mapa* mapa, struct banda* banda){
             }
             if(respuesta==1){
                 proyectoActual->aceptado=1;
-                printf("  Mision aceptada, viaja a %s para ejecutarla.\n", obtenerLugar(mapa, proyectoActual->lugarDestino)->nombre);
+                printf("  "C_VERDE "Mision aceptada"C_BLANCO", viaja a "C_AMARILLO C_BOLD"%s"C_BLANCO" para ejecutarla.\n"C_RESET, obtenerLugar(mapa, proyectoActual->lugarDestino)->nombre);
             }else{
-                printf("  Mision rechazada, puedes volver a aceptarla cuando quieras.\n");
+                printf("  "C_MAGENTA"Mision rechazada"C_BLANCO C_BOLD", puedes volver a aceptarla cuando quieras.\n");
             }
         }
         proyectoActual=proyectoActual->siguiente; 
@@ -693,10 +767,10 @@ void llegarAlLugar(struct mapa* mapa, struct banda* banda){
                 aceptadas++;
                 if(proyectoActual->lugarDestino==mapa->posicionBanda){
                     if(hay==0){
-                        printf("\n Mision(es) que puedes ejecutar en el lugar actual: \n");
+                        printf(C_AMARILLO"\n Mision(es) que puedes ejecutar en el lugar actual: \n"C_RESET);
                         hay=1;
                     }
-                    printf("    - %s (origen: %s, requiere salud mental: %d)\n", proyectoActual->nombre, lugarActual->nombre, proyectoActual->saludMentalRequerida);
+                    printf(C_BLANCO"    - %s (origen: "C_AMARILLO"%s"C_BLANCO", requiere salud mental: "C_VERDE"%d"C_BLANCO")\n"C_RESET, proyectoActual->nombre, lugarActual->nombre, proyectoActual->saludMentalRequerida);
                 }
             }
             proyectoActual=proyectoActual->siguiente;
@@ -705,12 +779,13 @@ void llegarAlLugar(struct mapa* mapa, struct banda* banda){
     }
     if(hay==0){
         if(aceptadas>0){
-            printf(" Tienes mision(es) aceptadas, pero ninguna corresponde a este lugar.\n");
+            printf(C_BLANCO C_BOLD"--Tienes mision(es) aceptadas, pero ninguna corresponde a este lugar.\n"C_RESET);
         }else{
-            printf(" No tienes misiones aceptadas, busca proyectos en otros lugares.\n");
+            printf(C_MAGENTA "--No tienes misiones aceptadas, busca proyectos en otros lugares.\n"C_RESET);
         }
     }
     mostrarBienestarLugar(lugar);
+    printf(C_VERDE C_BOLD"\n-----------------------------------------\n"C_RESET);
 }
 
 int calcularPesoProyectos(struct lugar* lugar){
@@ -735,11 +810,11 @@ int calcularPesoTotalMundo(struct mapa* mapa){
 
 void mostrarBienestarMundo(struct mapa* mapa){
     if(mapa==NULL){
-        printf("No hay mundo disponible\n");
+        printf(C_ROJO"No hay mundo disponible\n"C_RESET);
         return;
     }
     if(mapa->pesoTotalProyectos==0){
-        printf("Parece que no quedan mas proyectos, sin embargo no todo puede ser perfecto.\nEl mal prevalece con su 10%%\n");
+        printf(C_BLANCO C_BOLD"Parece que no quedan mas proyectos, sin embargo "C_MAGENTA C_BOLD"no todo puede ser perfecto."C_BLANCO"\nEl mal prevalece con su 10%%\n"C_RESET);
         return;
     }
     int pesoActual=calcularPesoTotalMundo(mapa);
@@ -747,7 +822,8 @@ void mostrarBienestarMundo(struct mapa* mapa){
     if(problemas<10){
         problemas=10;
     }    
-    printf("Indice de problemas del mundo: %d%%\n", problemas);
+    printf(C_AMARILLO "Indice de problemas del mundo: %d%%\n"C_RESET, problemas);
+    printf(C_VERDE C_BOLD"\n-----------------------------------------\n"C_RESET);
 }
 
 int calcularBienestarLugar(struct lugar* lugar){
@@ -766,12 +842,13 @@ int calcularBienestarLugar(struct lugar* lugar){
 
 void mostrarBienestarLugar(struct lugar* lugar){
     int pct=calcularBienestarLugar(lugar);
-    printf("Bienestar de este lugar: %d%%\n", pct);
+    printf(C_VERDE C_BOLD"\n-----------------------------------------\n"C_RESET);
+    printf(C_BLANCO "\n - Bienestar de este lugar: "C_AMARILLO C_BOLD"%d%%\n"C_RESET, pct);
     if(pct==100){
-        printf("Este lugar esta decente.\n");
+        printf(C_VERDE" - Este lugar esta decente.\n"C_RESET);
     }
     if(pct<100){
-        printf("Aún quedan trabajos por hacer, busque proyectos.\n");
+        printf(C_GRIS" - Aún quedan trabajos por hacer, busque proyectos.\n"C_RESET);
     }
 }
 
@@ -806,15 +883,17 @@ void atacarPorActores(struct mapa* mapa, struct banda* banda){
         }
         victima->saludMental=victima->saludMental-actorActual->dannoMental;
         victima->saludFisica=victima->saludFisica-actorActual->dannoFisico;
-
+        
         if(victima->saludMental<0){
             victima->saludMental=0;
         }
         if(victima->saludFisica<0){
             victima->saludFisica=0;
         }
-        printf("¡Ataque! %s golpea a %s\n", actorActual->nombre, victima->nombre);
-        printf("Mental: %d | Fisica: %d\n", victima->saludMental, victima->saludFisica);
+        printf(C_MAGENTA"\n-----------------"C_ROJO"ACTOR ATACANDO"C_MAGENTA"------------------\n"C_RESET);
+        printf(C_ROJO"¡Ataque!"C_MAGENTA C_BOLD" %s"C_BLANCO" golpea a "C_AMARILLO"%s\n"C_RESET, actorActual->nombre, victima->nombre);
+        printf(C_BLANCO"Estado del integrante:\n   Mental: "C_ROJO"%d"C_BLANCO" | Fisica: "C_ROJO"%d\n"C_RESET, victima->saludMental, victima->saludFisica);
+        printf(C_MAGENTA"\n-------------------------------------------------\n"C_RESET);
         actorActual=actorActual->siguiente;
     }
     recalcularTotalesBanda(banda);
@@ -842,7 +921,7 @@ void evaluarProyectos(struct mapa* mapa, struct banda* banda){
         while(pr!=NULL){
             if(pr->lugarDestino==posActual && pr->aceptado==1){
                 total++;
-                printf("%d) %s | origen: %s | requiere salud mental: %d | daño: %d\n",
+                printf(C_CIAN"%d"C_BLANCO") "C_AMARILLO"%s"C_BLANCO" | origen: "C_VERDE"%s"C_BLANCO" | requiere salud mental: "C_VERDE"%d"C_BLANCO" | daño: "C_MAGENTA"%d\n"C_RESET,
                        total, pr->nombre, l->nombre, pr->saludMentalRequerida, pr->dannoBienestar);
             }
             pr=pr->siguiente;
@@ -851,20 +930,20 @@ void evaluarProyectos(struct mapa* mapa, struct banda* banda){
     }
 
     if(total==0){
-        printf("No hay misiones aceptadas que ejecutar aqui.\n");
+        printf(C_BLANCO "No hay misiones aceptadas que ejecutar aqui.\n"C_RESET);
         return;
     }
 
-    printf("¿Cual proyecto ejecutas? (0 = saltar): ");
+    printf(C_BLANCO"¿Cual proyecto ejecutas? ("C_AMARILLO"0 = saltar"C_BLANCO"): "C_RESET);
     int opcion;
     if(scanf("%d", &opcion)!=1){
         int c;
         while((c=getchar())!='\n' && c!=EOF){}
-        printf("Entrada invalida.\n");
+        printf(C_ROJO"Entrada invalida.\n"C_RESET);
         return;
     }
     if(opcion<=0 || opcion>total){
-        printf("Ninguno seleccionado.\n");
+        printf(C_BLANCO"Ninguno seleccionado.\n"C_RESET);
         return;
     }
 
@@ -896,31 +975,31 @@ void evaluarProyectos(struct mapa* mapa, struct banda* banda){
 void evaluarSecundarias(struct mapa* mapa, struct banda* banda){
     struct lugar* lugar=obtenerLugar(mapa, mapa->posicionBanda);
     if(lugar==NULL){
-        printf("La banda esta en una posicion invalida del mundo\n");
+        printf(C_MAGENTA"La banda esta en una posicion invalida del mundo\n"C_RESET);
         return;
     }
     int total=0;
     struct secundaria* actual=lugar->listaDeSecundarias;
     while(actual!=NULL){
         total++;
-        printf("%d) %s | requiere profesion: %s | recompensa mental: %d | recompensa fisica: %d\n",
+        printf(C_CIAN"%d"C_BLANCO") "C_AMARILLO"%s"C_BLANCO" | requiere profesion: "C_VERDE"%s"C_BLANCO" | recompensa mental: "C_VERDE"%d"C_BLANCO" | recompensa fisica: "C_VERDE"%d\n"C_RESET,
                total, actual->nombre, actual->profesionRequerida, actual->recompensaMental, actual->recompensaFisica);
         actual=actual->siguiente;
     }
     if(total==0){
-        printf("Aqui no hay tareas secundarias para hacer.\n");
+        printf(C_BLANCO C_BOLD"Aqui no hay tareas secundarias para hacer.\n"C_RESET);
         return;
     }
-    printf("¿Cuales tareas haces? (0=ninguna): ");
+    printf(C_BLANCO"¿Cuales tareas haces? ("C_AMARILLO"0=ninguna"C_BLANCO"): "C_RESET);
     int opcion;
     if(scanf("%d", &opcion)!=1){
         int c;
         while((c=getchar())!='\n' && c!=EOF){}
-        printf("Entrada invalida\n");
+        printf(C_ROJO"Entrada invalida\n"C_RESET);
         return;
     }
     if(opcion<=0 || opcion>total){
-        printf("Ninguna ha sido seleccionada.\n");
+        printf(C_ROJO"Ninguna ha sido seleccionada.\n"C_RESET);
         return;
     }
     int contador=0;
@@ -946,7 +1025,7 @@ void evaluarSecundarias(struct mapa* mapa, struct banda* banda){
         persona=persona->siguiente;
     }
     if(trabajador==NULL){
-        printf("Ningun integrante sabe hacer '%s' (se necesita: %s)\n", elegida->nombre, elegida->profesionRequerida);
+        printf(C_AMARILLO"Ningun integrante sabe hacer '"C_CIAN"%s"C_BLANCO"' (se necesita: "C_VERDE"%s"C_BLANCO")\n"C_RESET, elegida->nombre, elegida->profesionRequerida);
         return;
     }
 
@@ -959,7 +1038,7 @@ void evaluarSecundarias(struct mapa* mapa, struct banda* banda){
         trabajador->saludFisica=150;
     }
 
-    printf("%s hizo '%s': +%d mental | +%d fisica (ahora: %d | %d)\n", trabajador->nombre, elegida->nombre,
+    printf(C_AMARILLO"%s"C_BLANCO" hizo '"C_CIAN C_BOLD"%s"C_BLANCO"': +"C_VERDE"%d"C_BLANCO" mental | +"C_VERDE"%d"C_BLANCO" fisica (ahora: "C_AMARILLO"%d"C_BLANCO" | "C_AMARILLO"%d"C_BLANCO")\n"C_RESET, trabajador->nombre, elegida->nombre,
             elegida->recompensaMental, elegida->recompensaFisica, trabajador->saludMental, trabajador->saludFisica);
     
     if(lugar->listaDeSecundarias==elegida){
@@ -992,12 +1071,12 @@ void ejecutarProyecto(struct mapa* mapa, struct banda* banda, struct proyecto* p
     }
 
     if(lider->saludMental<proyecto->saludMentalRequerida){
-        printf("Ningun integrante alcanza: se requieren %d, %s tiene solo %d.\n",
+        printf(C_BLANCO"Ningun integrante alcanza: se requieren %d, "C_AMARILLO"%s"C_BLANCO" tiene solo "C_ROJO"%d"C_BLANCO".\n"C_RESET,
                proyecto->saludMentalRequerida, lider->nombre, lider->saludMental);
         return;
     }
 
-    printf("¿Ejecutar %s? %s pagara %d de salud mental (1 = si, 0 = no): ",
+    printf(C_BLANCO"¿Ejecutar "C_CIAN"%s"C_BLANCO"? "C_AMARILLO"%s"C_BLANCO" pagara "C_VERDE"%d"C_BLANCO" de salud mental ("C_VERDE"1 = si"C_BLANCO", "C_ROJO"0 = no"C_BLANCO"): ",
            proyecto->nombre, lider->nombre, proyecto->saludMentalRequerida);
     int confirmar;
     if(scanf("%d", &confirmar)!=1){
@@ -1006,7 +1085,7 @@ void ejecutarProyecto(struct mapa* mapa, struct banda* banda, struct proyecto* p
         confirmar=0;
     }
     if(confirmar!=1){
-        printf("Proyecto cancelado.\n");
+        printf(C_AMARILLO"Proyecto cancelado.\n"C_RESET);
         return;
     }
     int bienestarAntes=calcularBienestarLugar(lugarOrigen);
@@ -1029,8 +1108,8 @@ void ejecutarProyecto(struct mapa* mapa, struct banda* banda, struct proyecto* p
 
     recalcularTotalesBanda(banda);
 
-    printf("¡Proyecto completado! %s quedo con %d de salud mental.\n", lider->nombre, lider->saludMental);
-    printf("Saneamiento de %s (origen del proyecto) de %d%% a %d%%\n", lugarOrigen->nombre, bienestarAntes, calcularBienestarLugar(lugarOrigen));
+    printf(C_VERDE C_BOLD"¡Proyecto completado! "C_AMARILLO"%s"C_BLANCO" quedo con "C_VERDE"%d"C_BLANCO" de salud mental.\n"C_RESET, lider->nombre, lider->saludMental);
+    printf(C_BLANCO"Saneamiento de "C_CIAN"%s"C_BLANCO" (origen del proyecto) de "C_ROJO"%d%%"C_BLANCO" a "C_VERDE"%d%%\n"C_RESET, lugarOrigen->nombre, bienestarAntes, calcularBienestarLugar(lugarOrigen));
     mostrarBienestarMundo(mapa);
 }
 
@@ -1090,10 +1169,10 @@ int estadoJuego(struct mapa* mapa, struct banda* banda){
 }
 
 void mostrarBanda(struct banda* banda){
-    printf("Banda -> Mental: %d | Fisica: %d\n", banda->saludMentalBanda, banda->saludFisicaBanda);
+    printf(C_CIAN "Banda ->"C_BLANCO" Mental: "C_VERDE C_BOLD"%d"C_BLANCO" | Fisica: "C_AMARILLO"%d\n"C_RESET, banda->saludMentalBanda, banda->saludFisicaBanda);
     struct persona* p=banda->integrantes;
     while(p!=NULL){
-        printf("  - %s (%s) | Mental: %d | Fisica: %d\n", p->nombre, p->profesion, p->saludMental, p->saludFisica);
+        printf(C_CIAN"  - "C_AMARILLO"%s"C_BLANCO" ("C_VERDE"%s"C_BLANCO") | Mental: "C_VERDE"%d"C_BLANCO" | Fisica: "C_CIAN"%d\n"C_RESET, p->nombre, p->profesion, p->saludMental, p->saludFisica);
         p=p->siguiente;
     }
 }
@@ -1202,12 +1281,12 @@ int eventoConductor(struct mapa* mapa){
     }
 
     /* 4. Ofrecer el viaje */
-    printf("\nAmedr el conductor ha llegado a visitarte \"tengo estos lugares, y he escuchado que en cada uno hay asuntos pendientes. Diganme y los llevo\".\n");
+    printf(C_AMARILLO C_BOLD"\nAmedr el conductor ha llegado a visitarte \"tengo estos lugares, y he escuchado que en cada uno hay asuntos pendientes. Diganme y los llevo\".\n"C_RESET);
     for(int i=0; i<cantidad; i++){
         struct lugar* destino=obtenerLugar(mapa, ofertas[i]);
-        printf("  %d) %s (lugar %d) - tiene proyectos\n", i+1, destino->nombre, ofertas[i]);
+        printf(C_CIAN"  %d"C_BLANCO") "C_AMARILLO"%s"C_BLANCO" (lugar "C_AMARILLO"%d"C_BLANCO") - tiene proyectos\n"C_RESET, i+1, destino->nombre, ofertas[i]);
     }
-    printf("Elige un destino (0 = rechazar): ");
+    printf(C_BLANCO"Elige un destino ("C_AMARILLO"0 = rechazar"C_BLANCO"): "C_RESET);
     int opcion;
     if(scanf("%d", &opcion)!=1){
         int c;
@@ -1215,13 +1294,13 @@ int eventoConductor(struct mapa* mapa){
         opcion=0;
     }
     if(opcion<1 || opcion>cantidad){
-        printf("Le dices al conductor que no, gracias, y el carro se aleja.\n");
+        printf(C_AMARILLO C_BOLD"Le dices al conductor que no, gracias, y el carro se aleja.\n"C_RESET);
         return 0;
     }
 
     /* 5. Mover a la banda (el viaje en carro no cuesta salud) */
     mapa->posicionBanda=ofertas[opcion-1];
-    printf("El conductor los deja en %s.\n", obtenerLugar(mapa, mapa->posicionBanda)->nombre);
+    printf(C_BLANCO"El conductor los deja en "C_AMARILLO"%s"C_BLANCO".\n"C_RESET, obtenerLugar(mapa, mapa->posicionBanda)->nombre);
     return 1;
 }
 
@@ -1252,7 +1331,7 @@ void viajar(struct mapa* mapa, struct banda* banda){
     int n = mapa->cantidadDeLugares;
 
     if(banda->integrantes==NULL){
-        printf("No queda nadie en la banda\n");
+        printf(C_MAGENTA"No queda nadie en la banda\n"C_RESET);
         return;
     }
     int distancia[200];
@@ -1285,21 +1364,21 @@ void viajar(struct mapa* mapa, struct banda* banda){
         }
         mostrados++;
         listaMostrados[mostrados]=i;
-        printf("%d) %s (costo de viaje: %d)\n",mostrados, obtenerLugar(mapa,i)->nombre, distancia[i]);
+        printf(C_CIAN"%d"C_BLANCO") "C_AMARILLO"%s"C_BLANCO" (costo de viaje: "C_VERDE"%d"C_BLANCO")\n"C_RESET,mostrados, obtenerLugar(mapa,i)->nombre, distancia[i]);
     }
     if(mostrados==0){
-        printf("No hay lugares accesibles desde este lugar.\n");
+        printf(C_ROJO"No hay lugares accesibles desde este lugar.\n"C_RESET);
         return;
     }
 
-    printf("¿A donde viajas?\n0=Cancelar\n");
+    printf(C_BLANCO"¿A donde viajas?( "C_AMARILLO"0 = Cancelar"C_BLANCO"): ");
     int opcion;
     scanf("%d", &opcion);
     if(opcion==0){
         return;
     }
     if(opcion<1||opcion>mostrados){
-        printf("Opción inválida.\n");
+        printf(C_AMARILLO"Opción inválida.\n"C_RESET);
         return;
     }
     int destino=listaMostrados[opcion];
@@ -1312,11 +1391,12 @@ void viajar(struct mapa* mapa, struct banda* banda){
         pasos++;
         actual=anterior[actual];
     }
-    printf("Ruta: \n");
+    printf(C_CIAN"\n----------------------------------------------------\n"C_RESET);
+    printf(C_VERDE C_BOLD"Ruta: \n"C_RESET);
     for(int i=pasos-1; i>=0; i--){
-        printf("%s", obtenerLugar(mapa, caminos[i])->nombre);
+        printf(C_CIAN"%s"C_RESET, obtenerLugar(mapa, caminos[i])->nombre);
         if(i>0){
-            printf(" -> ");
+            printf(C_AMARILLO" -> "C_RESET);
         }
     }
     printf("\n");
@@ -1337,17 +1417,18 @@ void viajar(struct mapa* mapa, struct banda* banda){
     }
     recalcularTotalesBanda(banda);
     if(pago==0){
-        printf("Costo Total de salud: %d - el viaje fue tan corto que no hubo un desgaste por nadie de la banda\n", costo);
+        printf(C_BLANCO C_BOLD" - Costo Total de salud: "C_VERDE"%d"C_BLANCO C_BOLD" - el viaje fue tan corto que no hubo un desgaste por nadie de la banda\n"C_RESET, costo);
     }else{
-    printf("Costo Total de salud: %d - cada integrante pago %d de mental y fisica\n", costo, pago);
+    printf(C_BLANCO C_BOLD" - Costo Total de salud: "C_VERDE"%d"C_BLANCO C_BOLD" - cada integrante pago "C_ROJO"%d"C_BLANCO C_BOLD" de mental y fisica\n"C_RESET, costo, pago);
     }
     verificarMuertes(banda);
     if(banda->integrantes==NULL){
-        printf("La banda se ha perdido y no volvieron a saber nada de ellos...\n");
+        printf(C_ROJO C_BOLD"La banda se ha perdido y no volvieron a saber nada de ellos...\n"C_RESET);
         return;
     }
     mapa->posicionBanda=destino;
     llegarAlLugar(mapa, banda);
+    printf(C_CIAN"\n----------------------------------------------------\n"C_RESET);
 }
 
 int contarIntegrantes(struct banda* banda){
@@ -1364,14 +1445,14 @@ void configurarMundo(struct mapa* mapa){
     mapa->cantidadDeLugares=100+rand()%101;
     int densidad[5]={2, 5, 10, 20, 35};
     mapa->densidadDePortales=densidad[rand()%5];
-    printf("\nMundo configurado con %d lugares y una densidad de portales de %d.\n", mapa->cantidadDeLugares, mapa->densidadDePortales);
+    printf(C_GRIS C_BOLD"\nMundo configurado con "C_AMARILLO C_BOLD"%d"C_GRIS C_BOLD" lugares y una densidad de portales de "C_VERDE C_BOLD"%d"C_GRIS C_BOLD".\n"C_RESET, mapa->cantidadDeLugares, mapa->densidadDePortales);
 
 }
 
 void guardarPartida(struct mapa* mapa, struct banda* banda){
     FILE* archivo =fopen("partida.txt", "w");
     if(archivo==NULL){
-        printf("Error al guardar la partida\n");
+        printf(C_MAGENTA C_BOLD"Error al guardar la partida\n"C_RESET);
         return;
     }
     fprintf(archivo, "PORTALCRAFT1\n");
@@ -1452,7 +1533,7 @@ void guardarPartida(struct mapa* mapa, struct banda* banda){
     fprintf(archivo, "%d\n", banda->misionActual);
     fprintf(archivo, "%d\n", banda->turnosTemporal);
     fclose(archivo);
-    printf("Partida guardada correctamente en partida.txt.\n");
+    printf(C_VERDE C_BOLD"\nPartida guardada correctamente en partida.txt.\n"C_RESET);
 }
 
 int cargarPartida(struct mapa* mapa, struct banda* banda){
@@ -1464,24 +1545,24 @@ int cargarPartida(struct mapa* mapa, struct banda* banda){
     
     FILE* archivo=fopen("partida.txt", "r");
     if(archivo==NULL){
-        printf("No hay partida guardada.\n");
+        printf(C_AMARILLO C_BOLD"No hay partida guardada.\n"C_RESET);
         return 0;
     }
     char cabecera[20];
     if(fscanf(archivo, "%19s\n", cabecera)!=1){
-        printf("Archivo de partida corrupto.\n");
+        printf(C_MAGENTA"Archivo de partida corrupto.\n"C_RESET);
         fclose(archivo);
         return 0;
     }
     if(strcmp(cabecera, "PORTALCRAFT1")!=0){
-        printf("Archivo de partida corrupto.\n");
+        printf(C_MAGENTA"Archivo de partida corrupto.\n"C_RESET);
         fclose(archivo);
         return 0;
     }
     int n;
     fscanf(archivo, " %d", &n);
     if(n<1 || n>200){
-        printf("Archivo de partida corrupto.\n");
+        printf(C_MAGENTA"Archivo de partida corrupto.\n"C_RESET);
         fclose(archivo);
         return 0;
     }
@@ -1552,7 +1633,7 @@ int cargarPartida(struct mapa* mapa, struct banda* banda){
     fscanf(archivo, " %d", &banda->turnosTemporal);
     fclose(archivo);
     recalcularTotalesBanda(banda);
-    printf("Partida cargada correctamente desde partida.txt.\n");
+    printf(C_VERDE C_BOLD"\nPartida cargada correctamente desde partida.txt.\n"C_RESET);
     return 1;
 }
 
@@ -1564,7 +1645,7 @@ void eventoCuartoIntegrante(struct banda* banda){
     if(temporal!=NULL){
         banda->turnosTemporal=banda->turnosTemporal-1;
         if(banda->turnosTemporal<=0){
-            printf("\n%s se despide de la banda. See you later!\n", temporal->nombre );
+            printf(C_AMARILLO C_BOLD"\n%s "C_BLANCO"se despide de la banda. See you later!\n"C_RESET, temporal->nombre );
             if(banda->integrantes==temporal){
                 banda->integrantes=temporal->siguiente;
             }else{
@@ -1585,7 +1666,7 @@ void eventoCuartoIntegrante(struct banda* banda){
             free(temporal);
             recalcularTotalesBanda(banda);
         }else{
-            printf("\n%s (temporal) se ira en %d turno(s).\n", temporal->nombre, banda->turnosTemporal);
+            printf(C_AMARILLO C_BOLD"\n%s"C_BLANCO" (temporal) se ira en "C_AMARILLO"%d"C_BLANCO" turno(s).\n", temporal->nombre, banda->turnosTemporal);
         }
         return;
     }
@@ -1623,8 +1704,8 @@ void eventoCuartoIntegrante(struct banda* banda){
     nuevo->siguiente=banda->integrantes;
     banda->integrantes=nuevo;
 
-    printf("\n Ha llegado un viajero! %s (%s) quiere unirse a la trillada por un tiempo.\n", nuevo->nombre, nuevo->profesion);
-    printf("¿Aceptar a %s? (1= si, 0 = no): ", nuevo->nombre);
+    printf(C_AMARILLO"\n Ha llegado un viajero! "C_CIAN C_BOLD"%s"C_AMARILLO" ("C_VERDE"%s"C_AMARILLO") quiere unirse a la trillada por un tiempo.\n"C_RESET, nuevo->nombre, nuevo->profesion);
+    printf(C_BLANCO"¿Aceptar a "C_AMARILLO"%s"C_BLANCO"? ("C_VERDE"1= si"C_BLANCO", "C_ROJO"0 = no"C_BLANCO"): "C_RESET, nuevo->nombre);
     int respuesta;
     if(scanf("%d", &respuesta)!=1){
         int c;
@@ -1632,7 +1713,7 @@ void eventoCuartoIntegrante(struct banda* banda){
         respuesta=0;
     }
     if(respuesta!=1){
-        printf("Siguio su camino ninja\n");
+        printf(C_AMARILLO C_BOLD"Siguio su camino ninja\n"C_RESET);
         struct emocion* emocion=nuevo->listaEmociones;
         while(emocion!=NULL){
             struct emocion* sigEmocion=emocion->siguiente;
@@ -1644,7 +1725,7 @@ void eventoCuartoIntegrante(struct banda* banda){
     }else{
         banda->turnosTemporal=5;
         recalcularTotalesBanda(banda);
-        printf("Bienvenido al team, se ira en algun momento.\n");
+        printf(C_AMARILLO C_BOLD"Bienvenido al team, se ira en algun momento.\n");
     }
 }
 

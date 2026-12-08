@@ -1,157 +1,193 @@
 PORTALCRAFT1
-20 2 16 82
-0 0 0 0 0 0 0 0 49 0 0 0 0 0 0 0 0 0 0 0 
-0 0 0 0 0 0 14 0 0 0 0 0 0 0 0 0 0 0 0 0 
-0 0 0 0 0 23 0 0 0 0 0 0 0 0 0 0 15 0 0 0 
-0 0 0 0 0 0 0 0 0 0 0 0 0 34 0 0 0 0 0 0 
-25 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
-0 35 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
-33 0 0 0 0 0 0 0 0 13 0 0 0 0 0 0 0 0 0 0 
-0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 
-0 0 0 26 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
-0 0 36 0 0 0 0 0 0 0 0 0 49 0 0 0 0 0 0 0 
-0 0 0 0 37 0 42 0 0 0 0 0 0 0 0 0 0 0 31 0 
-0 0 0 0 0 0 0 0 0 0 0 0 0 0 6 0 19 0 0 0 
-0 0 18 0 0 0 0 0 0 0 38 0 0 0 0 0 0 0 0 0 
-0 0 0 0 0 0 0 0 0 0 0 24 0 0 0 50 0 0 0 0 
-0 0 0 0 0 7 0 0 0 0 0 0 0 0 0 0 0 14 0 0 
-0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 0 0 0 0 0 
-0 15 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
-0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 12 0 
-0 0 0 0 0 0 0 10 0 0 0 0 0 0 0 0 0 0 0 0 
-0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 38 0 0 0 0 
+20 20 8 73
+0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 45 0 0 0 0 
+0 0 0 0 34 0 0 0 0 0 0 0 0 22 0 0 0 0 25 32 
+0 41 0 0 4 0 0 0 49 0 0 0 9 5 0 0 0 11 0 4 
+0 28 0 0 0 0 0 0 0 47 2 0 0 0 0 0 0 0 46 0 
+35 0 0 0 0 24 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 0 0 0 0 0 43 9 0 0 43 0 0 0 
+0 0 0 0 0 0 0 44 45 0 0 0 0 0 0 0 0 0 0 0 
+0 0 0 0 0 0 25 0 0 0 43 0 0 0 0 0 0 0 0 0 
+0 0 10 50 0 0 0 0 0 0 0 0 0 0 14 0 0 0 0 0 
+0 0 0 0 0 5 1 0 0 0 0 0 0 0 43 1 0 0 0 0 
+0 0 0 0 0 0 0 40 0 0 0 0 0 38 16 2 0 0 0 11 
+0 11 0 0 0 0 0 0 34 47 0 0 0 0 0 0 10 0 0 0 
+25 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 13 0 0 2 
+0 0 0 0 0 18 0 0 0 13 0 0 0 0 0 0 25 46 0 7 
+0 0 32 31 0 30 0 0 0 0 28 0 0 0 0 49 3 0 0 41 
+12 14 0 0 0 0 45 42 0 0 0 0 0 0 0 0 0 0 0 14 
+0 0 49 0 0 0 0 0 21 30 0 0 0 20 0 18 0 0 0 14 
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 15 32 0 0 34 0 
+0 0 37 0 0 0 0 0 32 41 0 0 0 0 0 0 0 43 0 0 
+8 3 0 0 0 0 0 0 0 0 18 31 0 0 0 0 0 0 0 0 
 Ciudad de Cristal|0
-1
-Empresario sin escrúpulos|8|2
 0
-1
-Clase de refuerzo escolar|Profesor|16|6
-Bosque Susurrante|6
-1
-Ratero del sector|5|0
-1
-Huerto comunitario|6|30|8|0
-0
-Ruinas Antiguas|6
-1
-DonaldoTrompas|15|10
-1
-Huerto comunitario|6|30|5|0
-0
-Puerto Eclipse|0
-0
-0
-0
-Torre del Mago|8
-0
-1
-Río limpio para El Guarco|8|50|7|0
-0
-ad|6
-0
-1
-Huerto comunitario|6|30|5|0
-1
-Clase de refuerzo escolar|Profesor|16|6
-gg|0
-1
-DonaldoTrompas|15|10
-0
-0
-Bienvenido|10
-1
-Empresario sin escrúpulos|8|2
-1
-Parque eólico en La Cangreja|10|45|18|0
-0
-salida|0
-0
-0
-1
-Ordenar las cuentas de la junta|Contador|15|5
-salidaa|8
-1
-Ratero del sector|5|0
-1
-Río limpio para El Guarco|8|50|17|0
-1
-Contabilidad de la cooperativa|Contador|14|6
-k|10
-0
-1
-Parque eólico en La Cangreja|10|45|18|0
-1
-Ordenar las cuentas de la junta|Contador|15|5
-limits|0
-0
-0
-0
-aq|6
-1
-Policía corrupto|3|6
-1
-Huerto comunitario|6|30|16|0
-1
-Contabilidad de la cooperativa|Contador|14|6
-lal|0
-1
-Policía corrupto|3|6
-0
-0
-ok|0
-1
-Empresario sin escrúpulos|8|2
-0
-0
-bueno|8
-1
-Megacorporación verde|10|4
-1
-Río limpio para El Guarco|8|50|11|0
-0
-pishup|8
-0
-1
-Río limpio para El Guarco|8|50|1|1
-1
-Clase de refuerzo escolar|Profesor|16|6
-yolanda|0
-1
-Policía corrupto|3|6
-0
-1
-Contabilidad de la cooperativa|Contador|14|6
-Rayo|0
-1
-Stivonie|7|8
-0
-1
-Clase de refuerzo escolar|Profesor|16|6
-mcqueen|6
-0
-1
-Huerto comunitario|6|30|6|0
 0
 3
-Integrante 1|Profesor|84|72
+Planificar cosecha de agua para fincas secas|Agrologo|18|12
+Abastecer y ordenar el botiquín escolar|Enfermero|14|8
+Revisar facturas de materiales del acueducto|Contador|15|5
+Bosque Susurrante|19
+1
+Victoria|2|8
+1
+Planta hidroeléctrica comunal en Dota|19|50|1|0
+3
+Controlar inventario del centro de acopio|Contador|14|8
+Evaluar pérdidas tras tormenta en sembradíos|Agrologo|15|12
+Elaborar balance anual del refugio animal|Contador|18|6
+Ruinas Antiguas|5
+1
+Rodrigo|14|5
+1
+Taller de costura en Palmares|5|23|15|0
+3
+Dar taller de injertos de árboles frutales|Agrologo|15|10
+Tramitar exoneraciones para la escuela|Contador|18|5
+Planificar cosecha de agua para fincas secas|Agrologo|18|12
+Puerto Eclipse|15
+0
+1
+Reforestación de manglares en Puntarenas|15|45|3|0
+3
+Asesorar a emprendedores sobre costos|Contador|17|5
+Dar charla sobre agricultura regenerativa|Agrologo|16|7
+Curar animales rescatados en el refugio|Enfermero|18|9
+Torre del Mago|0
+1
+Jimena|6|8
+0
+2
+Acompañar traslado de paciente en ambulancia|Enfermero|18|11
+Orientar sobre higiene y prevención de dengue|Enfermero|16|7
+ad|0
+1
+Wirdow|4|7
+0
+2
+Gestionar planilla de trabajadores comunales|Contador|16|5
+Ordenar las cuentas de la junta de vecinos|Contador|15|5
+gg|0
+0
+0
+3
+Gestionar planilla de trabajadores comunales|Contador|16|5
+Analizar acidez del suelo en parcelas locales|Agrologo|15|10
+Implementar barreras vivas contra el viento|Agrologo|14|14
+Bienvenido|6
+0
+1
+Casa de la cultura en San Ramón|6|26|8|0
+3
+Declarar impuestos de pequeña asociación|Contador|18|4
+Controlar signos vitales en la feria de salud|Enfermero|15|9
+Planificar cosecha de agua para fincas secas|Agrologo|18|12
+salida|4
+1
+Valentina|15|6
+0
+2
+Asistir en parto de emergencia en zona rural|Enfermero|20|12
+Crear fondo de emergencia para desastres|Contador|19|5
+salidaa|0
+0
+0
+2
+Calcular punto de equilibrio de feria local|Contador|16|4
+Controlar signos vitales en la feria de salud|Enfermero|15|9
+k|14
+1
+Stivonie|7|8
+1
+Limpieza del río Torres|14|46|5|0
+2
+Curar animales rescatados en el refugio|Enfermero|18|9
+Atender heridos en la clínica comunal|Enfermero|20|10
+limits|0
+1
+Mateo|7|3
+0
+2
+Calcular punto de equilibrio de feria local|Contador|16|4
+Capacitar a brigadistas en manejo de traumas|Enfermero|17|11
+aq|10
+0
+1
+Alumbrado público en Parrita|10|39|4|0
+2
+Atender insolaciones en maratón benéfica|Enfermero|15|12
+Auditar los gastos del comité de deportes|Contador|17|4
+lal|0
+1
+Santiago|4|1
+0
+2
+Asesorar a emprendedores sobre costos|Contador|17|5
+Planificar cosecha de agua para fincas secas|Agrologo|18|12
+ok|0
+0
+0
+2
+Controlar signos vitales en la feria de salud|Enfermero|15|9
+Dar charla de primeros auxilios a vecinos|Enfermero|18|6
+bueno|0
+1
+José|6|7
+0
+2
+Asistir en parto de emergencia en zona rural|Enfermero|20|12
+Abastecer y ordenar el botiquín escolar|Enfermero|14|8
+pishup|0
+1
+Nahomy|3|4
+0
+2
+Dar seguimiento a pacientes crónicos del barrio|Enfermero|18|9
+Evaluar pérdidas tras tormenta en sembradíos|Agrologo|15|12
+yolanda|0
+1
+Natalia|11|3
+0
+3
+Cuidar niños con fiebre en el albergue temporal|Enfermero|19|9
+Acompañar traslado de paciente en ambulancia|Enfermero|18|11
+Dar charla de primeros auxilios a vecinos|Enfermero|18|6
+Rayo|0
+1
+Jimena|6|8
+0
+2
+Seleccionar semillas criollas resistentes|Agrologo|16|11
+Curar quemaduras leves tras incendio forestal|Enfermero|19|10
+mcqueen|0
+1
+Miyabi|2|10
+0
+3
+Dar seguimiento a pacientes crónicos del barrio|Enfermero|18|9
+Mejorar pasturas para pequeños ganaderos|Agrologo|14|13
+Evaluar pérdidas tras tormenta en sembradíos|Agrologo|15|12
+3
+Integrante 1|Contador|69|81|0
 5
-Felicidad|14|0
-Disciplina|12|0
+Felicidad|13|0
+Disciplina|20|0
 Pereza|7|1
-Estres|12|1
-Ansiedad|6|1
-Integrante 2|Contador|84|76
-5
-Felicidad|15|0
-Disciplina|15|0
-Pereza|18|1
-Estres|7|1
-Ansiedad|7|1
-Integrante 3|Carpintero|44|83
-5
-Felicidad|9|0
-Disciplina|8|0
-Pereza|18|1
 Estres|19|1
-Ansiedad|20|1
+Ansiedad|8|1
+Integrante 2|Enfermero|79|60|0
+5
+Felicidad|20|0
+Disciplina|15|0
+Pereza|7|1
+Estres|11|1
+Ansiedad|14|1
+Integrante 3|Agrologo|63|74|0
+5
+Felicidad|20|0
+Disciplina|18|0
+Pereza|8|1
+Estres|18|1
+Ansiedad|14|1
+0
 0

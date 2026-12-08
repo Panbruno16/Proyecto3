@@ -28,7 +28,7 @@ int main() {
             configurarMundo(miMapa);
             crearLugares(miMapa);
             if(miMapa->cantidadDeLugares<=0){
-                printf("No hay mundo, no se puede iniciar la banda.\n");
+                printf(C_ROJO C_BOLD"No hay mundo, no se puede iniciar la banda.\n"C_RESET);
                 free(miMapa);
                 return 1;
             }
@@ -42,7 +42,7 @@ int main() {
             crearBanda(&miBanda);
 
             if(miBanda.integrantes==NULL){
-                printf("No se pudo crear la banda.\n");
+                printf(C_ROJO C_BOLD"No se pudo crear la banda.\n"C_RESET);
                 liberarMundo(miMapa);
                 free(miMapa);
                 return 1;
@@ -64,7 +64,7 @@ int main() {
         }else if(opcion==3){
             terminar=1;
         }else{
-            printf("Opcion invalida.\n");
+            printf(C_MAGENTA C_BOLD"Opcion invalida.\n"C_RESET);
         }
     }
     free(miMapa);
@@ -83,17 +83,18 @@ static int leerEntero(void){
 }
 
 static void menuTurno(void){
-    printf("\n##########################################\n");
-    printf("\n######## ¿QUE SE LE ANTOJA HACER? ########\n");
-    printf("\n##########################################\n");
-    printf("1. Ejecutar un proyecto\n");
-    printf("2. Viajar\n");
-    printf("3. Ver estado de la banda\n");
-    printf("4. Ver bienestar\n");
-    printf("5. Hacer una tarea secundaria\n");
-    printf("6. Guardar partida\n");
-    printf("7. Salir\n");
-    printf("Opcion: ");
+    printf(C_CIAN C_BOLD"\n##########################################\n"C_RESET);
+    printf(C_AMARILLO C_BOLD"\n========"C_VERDE C_BOLD" ¿QUE SE LE ANTOJA HACER? "C_AMARILLO C_BOLD"========\n"C_RESET);
+    printf(C_CIAN C_BOLD"\n##########################################\n"C_RESET);
+    printf(C_CIAN"1."C_BLANCO C_BOLD" Ejecutar un proyecto\n"C_RESET);
+    printf(C_CIAN"2."C_BLANCO C_BOLD" Viajar\n"C_RESET);
+    printf(C_CIAN"3."C_BLANCO C_BOLD" Ver estado de la banda\n"C_RESET);
+    printf(C_CIAN"4."C_BLANCO C_BOLD" Ver bienestar\n"C_RESET);
+    printf(C_CIAN"5."C_BLANCO C_BOLD" Hacer una tarea secundaria\n"C_RESET);
+    printf(C_CIAN"6."C_BLANCO C_BOLD" Guardar partida\n"C_RESET);
+    printf(C_CIAN"7."C_BLANCO C_BOLD" Ver proyectos\n"C_RESET);
+    printf(C_CIAN"8."C_BLANCO C_BOLD" Salir\n"C_RESET);
+    printf(C_AMARILLO C_BOLD"Opcion: "C_RESET);
 }
 //SER FUNCION PARA SER MAS COMPACTOM Y SIMPLE EL MAIN
 static void jugar(struct mapa* mapa, struct banda* banda){
@@ -103,29 +104,33 @@ static void jugar(struct mapa* mapa, struct banda* banda){
     while(!salir){
         int estado=estadoJuego(mapa, banda);
         if(estado==1){
-            printf("\n¡VICTORIA! Ya no quedan proyectos dañinos en el mundo.\n");
+            printf(C_VERDE C_BOLD"\n¡VICTORIA!"C_BLANCO C_BOLD" Ya no quedan proyectos dañinos en el mundo, PERO la maldad nunca acaba.\n"C_RESET);
             break;
         }
         if(estado==-1){
-            printf("\nDERROTA: la banda se quedo sin salud fisica o mental.\n");
+            printf(C_ROJO C_BOLD"\nDERROTA:"C_BLANCO C_BOLD" la banda se quedo sin salud fisica o mental.\n"C_RESET);
             break;
         }
 
-        if(eventoConductor(mapa)){
-            llegarAlLugar(mapa,banda);
-            eventoCuartoIntegrante(banda);
-        }
 
         menuTurno();
         int opcion=leerEntero();
+        printf("\n");
         switch(opcion){
             case 1:
             evaluarProyectos(mapa, banda);
+            if(eventoConductor(mapa)){
+                llegarAlLugar(mapa,banda);
+                eventoCuartoIntegrante(banda);
+            }
             break;
             case 2: {
                 int posicionAntes=mapa->posicionBanda;
                 viajar(mapa, banda);
                 if(mapa->posicionBanda!=posicionAntes){
+                    if(eventoConductor(mapa)){
+                        llegarAlLugar(mapa,banda);
+                    }
                     eventoCuartoIntegrante(banda);
                 }
                 break;
@@ -143,15 +148,24 @@ static void jugar(struct mapa* mapa, struct banda* banda){
             }
             case 5:
                 evaluarSecundarias(mapa, banda);
+                if(eventoConductor(mapa)){
+                    llegarAlLugar(mapa,banda);
+                    eventoCuartoIntegrante(banda);
+                }
                 break;
             case 6:
             guardarPartida(mapa, banda);
             break;
+
             case 7:
+            verProyectos(mapa, banda);
+            break;
+
+            case 8:
                 salir=1;
                 break;
             default:
-                printf("Opcion invalida.\n");
+                printf(C_MAGENTA C_BOLD"Opcion invalida.\n"C_RESET);
         }
     }
 }

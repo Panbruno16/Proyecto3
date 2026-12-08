@@ -11,6 +11,18 @@
 #include <stdlib.h>
 #include <time.h>
 
+//Colores
+#define C_RESET    "\033[0m"
+#define C_BOLD     "\033[1m"
+#define C_ROJO     "\033[31m"
+#define C_VERDE    "\033[32m"
+#define C_AMARILLO "\033[33m"
+#define C_MAGENTA  "\033[35m"
+#define C_CIAN     "\033[36m"
+#define C_BLANCO   "\033[1;37m"
+#define C_GRIS     "\033[90m"
+
+
 /* Probabilidad (en %) de que aparezca el conductor al llegar a un lugar */
 #define PROB_EVENTO_CONDUCTOR 10
 
@@ -322,5 +334,8 @@ int cargarPartida(struct mapa* mapa, struct banda* banda);
  */
 void eventoCuartoIntegrante(struct banda* banda);
 
-
+/**
+ * funcion que permite ver los proyectos actuales y pendientes.
+ */
+void verProyectos(struct mapa* mapa, struct banda* banda);
 #endif // MAPA_H
