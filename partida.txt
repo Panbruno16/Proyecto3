@@ -1,193 +1,200 @@
 PORTALCRAFT1
-20 20 8 73
-0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 45 0 0 0 0 
-0 0 0 0 34 0 0 0 0 0 0 0 0 22 0 0 0 0 25 32 
-0 41 0 0 4 0 0 0 49 0 0 0 9 5 0 0 0 11 0 4 
-0 28 0 0 0 0 0 0 0 47 2 0 0 0 0 0 0 0 46 0 
-35 0 0 0 0 24 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
-0 0 0 0 0 0 0 0 0 0 0 0 43 9 0 0 43 0 0 0 
-0 0 0 0 0 0 0 44 45 0 0 0 0 0 0 0 0 0 0 0 
-0 0 0 0 0 0 25 0 0 0 43 0 0 0 0 0 0 0 0 0 
-0 0 10 50 0 0 0 0 0 0 0 0 0 0 14 0 0 0 0 0 
-0 0 0 0 0 5 1 0 0 0 0 0 0 0 43 1 0 0 0 0 
-0 0 0 0 0 0 0 40 0 0 0 0 0 38 16 2 0 0 0 11 
-0 11 0 0 0 0 0 0 34 47 0 0 0 0 0 0 10 0 0 0 
-25 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 13 0 0 2 
-0 0 0 0 0 18 0 0 0 13 0 0 0 0 0 0 25 46 0 7 
-0 0 32 31 0 30 0 0 0 0 28 0 0 0 0 49 3 0 0 41 
-12 14 0 0 0 0 45 42 0 0 0 0 0 0 0 0 0 0 0 14 
-0 0 49 0 0 0 0 0 21 30 0 0 0 20 0 18 0 0 0 14 
-0 0 0 0 0 0 0 0 0 0 0 0 0 0 15 32 0 0 34 0 
-0 0 37 0 0 0 0 0 32 41 0 0 0 0 0 0 0 43 0 0 
-8 3 0 0 0 0 0 0 0 0 18 31 0 0 0 0 0 0 0 0 
-Ciudad de Cristal|0
+20 10 10 94
+0 18 0 0 0 0 0 0 0 46 0 0 10 0 0 0 41 0 0 0 
+0 0 0 0 0 0 0 0 0 0 19 0 0 0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 0 0 21 0 0 0 0 0 0 0 0 37 18 
+43 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 20 33 38 0 17 0 0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 0 0 0 0 0 0 5 0 0 0 0 0 0 
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5 0 0 0 
+0 0 3 43 0 0 0 0 0 0 0 0 0 0 0 0 0 0 28 0 
+0 0 0 0 15 0 45 0 0 0 0 0 0 0 0 0 0 0 0 0 
+0 6 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 
+0 0 0 0 0 29 0 0 0 43 0 0 0 0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 0 0 0 0 0 0 49 0 0 0 29 0 0 
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 33 0 0 0 0 0 
+48 0 0 0 0 0 0 0 0 0 0 0 31 0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 0 0 0 6 0 0 40 0 0 0 0 0 31 
+0 0 0 0 9 18 0 0 0 0 0 0 0 0 20 0 0 0 0 0 
+0 0 0 0 35 0 0 0 0 0 0 0 0 0 48 0 0 0 0 0 
+0 0 0 0 0 0 34 0 0 0 0 0 0 0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 20 0 0 0 0 0 
+0 0 30 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+Ciudad de Cristal|4
+1
+Henry Cavill|15|2
+1
+Feria del agricultor en Coronado|4|18|13|0
+2
+Asesorar a emprendedores sobre costos|Contador|17|5
+Dar tutorías de ciencias a alumnos rezagados|Profesor|16|5
+Bosque Susurrante|7
 0
+1
+Centro de reciclaje en Heredia|7|30|7|1
+0
+Ruinas Antiguas|0
+1
+Daniel|7|2
 0
 3
-Planificar cosecha de agua para fincas secas|Agrologo|18|12
-Abastecer y ordenar el botiquín escolar|Enfermero|14|8
-Revisar facturas de materiales del acueducto|Contador|15|5
-Bosque Susurrante|19
+Crear material didáctico para niños con TDAH|Profesor|18|7
+Evaluar viabilidad de crédito para huerto|Contador|17|5
+Configurar red wifi en la biblioteca pública|Programador|15|8
+Puerto Eclipse|0
+0
+0
+2
+Dar taller de oratoria para líderes juveniles|Profesor|16|6
+Apoyar con tareas en el comedor infantil|Profesor|18|6
+Torre del Mago|7
+0
 1
-Victoria|2|8
+Iluminación LED en Moravia|7|29|11|0
+3
+Optimizar compras del comedor infantil|Contador|16|7
+Dar taller de oratoria para líderes juveniles|Profesor|16|6
+Programar sistema de turnos para el ebais|Programador|19|5
+ad|11
 1
-Planta hidroeléctrica comunal en Dota|19|50|1|0
+Billy Kid|12|10
+1
+Guardería comunitaria en Goicoechea|11|41|9|0
+3
+Dar taller de computación para jóvenes|Programador|18|5
+Limpiar virus de equipos del centro comunal|Programador|14|6
+Organizar maratón de cuentos en el parque|Profesor|15|7
+gg|0
+1
+Samuel|5|4
+0
+3
+Gestionar planilla de trabajadores comunales|Contador|16|5
+Dar tutorías de ciencias a alumnos rezagados|Profesor|16|5
+Crear fondo de emergencia para desastres|Contador|19|5
+Bienvenido|14
+0
+1
+Reparación de escuela en Matina|14|45|11|0
+3
+Ordenar las cuentas de la junta de vecinos|Contador|15|5
+Conciliar cuentas bancarias del asilo|Contador|15|4
+Desarrollar mapa interactivo de rutas de bus|Programador|18|5
+salida|6
+1
+Daniela|12|3
+1
+Parques biosaludables en Santo Domingo|6|28|0|0
 3
 Controlar inventario del centro de acopio|Contador|14|8
-Evaluar pérdidas tras tormenta en sembradíos|Agrologo|15|12
-Elaborar balance anual del refugio animal|Contador|18|6
-Ruinas Antiguas|5
-1
-Rodrigo|14|5
-1
-Taller de costura en Palmares|5|23|15|0
-3
-Dar taller de injertos de árboles frutales|Agrologo|15|10
-Tramitar exoneraciones para la escuela|Contador|18|5
-Planificar cosecha de agua para fincas secas|Agrologo|18|12
-Puerto Eclipse|15
-0
-1
-Reforestación de manglares en Puntarenas|15|45|3|0
-3
-Asesorar a emprendedores sobre costos|Contador|17|5
-Dar charla sobre agricultura regenerativa|Agrologo|16|7
-Curar animales rescatados en el refugio|Enfermero|18|9
-Torre del Mago|0
-1
-Jimena|6|8
-0
-2
-Acompañar traslado de paciente en ambulancia|Enfermero|18|11
-Orientar sobre higiene y prevención de dengue|Enfermero|16|7
-ad|0
-1
-Wirdow|4|7
-0
-2
-Gestionar planilla de trabajadores comunales|Contador|16|5
-Ordenar las cuentas de la junta de vecinos|Contador|15|5
-gg|0
-0
-0
-3
-Gestionar planilla de trabajadores comunales|Contador|16|5
-Analizar acidez del suelo en parcelas locales|Agrologo|15|10
-Implementar barreras vivas contra el viento|Agrologo|14|14
-Bienvenido|6
-0
-1
-Casa de la cultura en San Ramón|6|26|8|0
-3
-Declarar impuestos de pequeña asociación|Contador|18|4
-Controlar signos vitales en la feria de salud|Enfermero|15|9
-Planificar cosecha de agua para fincas secas|Agrologo|18|12
-salida|4
-1
-Valentina|15|6
-0
-2
-Asistir en parto de emergencia en zona rural|Enfermero|20|12
-Crear fondo de emergencia para desastres|Contador|19|5
+Llevar la contabilidad de la cooperativa|Contador|14|6
+Preparar guía de estudio gratuita para el barrio|Profesor|16|5
 salidaa|0
-0
-0
-2
-Calcular punto de equilibrio de feria local|Contador|16|4
-Controlar signos vitales en la feria de salud|Enfermero|15|9
-k|14
 1
-Stivonie|7|8
-1
-Limpieza del río Torres|14|46|5|0
-2
-Curar animales rescatados en el refugio|Enfermero|18|9
-Atender heridos en la clínica comunal|Enfermero|20|10
-limits|0
-1
-Mateo|7|3
+Andrés|11|2
 0
 2
-Calcular punto de equilibrio de feria local|Contador|16|4
-Capacitar a brigadistas en manejo de traumas|Enfermero|17|11
-aq|10
-0
-1
-Alumbrado público en Parrita|10|39|4|0
-2
-Atender insolaciones en maratón benéfica|Enfermero|15|12
-Auditar los gastos del comité de deportes|Contador|17|4
-lal|0
-1
-Santiago|4|1
-0
-2
-Asesorar a emprendedores sobre costos|Contador|17|5
-Planificar cosecha de agua para fincas secas|Agrologo|18|12
-ok|0
-0
-0
-2
-Controlar signos vitales en la feria de salud|Enfermero|15|9
-Dar charla de primeros auxilios a vecinos|Enfermero|18|6
-bueno|0
-1
-José|6|7
-0
-2
-Asistir en parto de emergencia en zona rural|Enfermero|20|12
-Abastecer y ordenar el botiquín escolar|Enfermero|14|8
-pishup|0
+Automatizar registro de préstamos de libros|Programador|17|4
+Auditar donaciones recibidas tras inundación|Contador|19|6
+k|0
 1
 Nahomy|3|4
 0
-2
-Dar seguimiento a pacientes crónicos del barrio|Enfermero|18|9
-Evaluar pérdidas tras tormenta en sembradíos|Agrologo|15|12
-yolanda|0
+3
+Crear base de datos para el refugio animal|Programador|16|4
+Dar charla sobre prevención de estafas en línea|Programador|17|5
+Crear bot informativo sobre horarios de basura|Programador|16|4
+limits|10
 1
-Natalia|11|3
+Eduardo|5|2
+1
+Parque eólico en La Cangreja|10|45|14|0
+3
+Crear material didáctico para niños con TDAH|Profesor|18|7
+Configurar red wifi en la biblioteca pública|Programador|15|8
+Limpiar virus de equipos del centro comunal|Programador|14|6
+aq|12
+1
+Stivonie|7|8
+1
+Limpieza de cauces en Aserrí|12|43|15|0
+2
+Dar tutorías de ciencias a alumnos rezagados|Profesor|16|5
+Dar clase de historia local en el museo|Profesor|15|6
+lal|8
+1
+Vanessa|5|5
+1
+Red de wifi gratuito en Cañas|8|35|14|0
+2
+Limpiar virus de equipos del centro comunal|Programador|14|6
+Dar clase de refuerzo escolar en matemáticas|Profesor|16|6
+ok|0
+1
+Miguel|1|4
 0
 3
-Cuidar niños con fiebre en el albergue temporal|Enfermero|19|9
-Acompañar traslado de paciente en ambulancia|Enfermero|18|11
-Dar charla de primeros auxilios a vecinos|Enfermero|18|6
+Capacitar a padres en técnicas de estudio|Profesor|16|5
+Dar clase de refuerzo escolar en matemáticas|Profesor|16|6
+Dirigir grupo de teatro escolar para festival|Profesor|17|8
+bueno|0
+1
+Hiyori|4|1
+0
+3
+Apoyar con tareas en el comedor infantil|Profesor|18|6
+Montar servidor local para recursos educativos|Programador|17|7
+Organizar olimpiada de lógica y ajedrez|Profesor|17|6
+pishup|0
+1
+Elena|9|6
+0
+3
+Dar clase de historia local en el museo|Profesor|15|6
+Organizar maratón de cuentos en el parque|Profesor|15|7
+Configurar red wifi en la biblioteca pública|Programador|15|8
+yolanda|15
+0
+1
+Vivero de corales en Golfo Dulce|15|46|12|0
+2
+Dar taller de computación para jóvenes|Programador|18|5
+Optimizar compras del comedor infantil|Contador|16|7
 Rayo|0
-1
-Jimena|6|8
 0
-2
-Seleccionar semillas criollas resistentes|Agrologo|16|11
-Curar quemaduras leves tras incendio forestal|Enfermero|19|10
+0
+3
+Conciliar cuentas bancarias del asilo|Contador|15|4
+Preparar guía de estudio gratuita para el barrio|Profesor|16|5
+Crear base de datos para el refugio animal|Programador|16|4
 mcqueen|0
-1
-Miyabi|2|10
+0
 0
 3
-Dar seguimiento a pacientes crónicos del barrio|Enfermero|18|9
-Mejorar pasturas para pequeños ganaderos|Agrologo|14|13
-Evaluar pérdidas tras tormenta en sembradíos|Agrologo|15|12
+Diseñar plataforma para bolsa de empleo local|Programador|20|5
+Configurar sistema de cobro en la feria|Programador|15|6
+Automatizar registro de préstamos de libros|Programador|17|4
 3
-Integrante 1|Contador|69|81|0
+Integrante 1|Contador|101|70|0
 5
-Felicidad|13|0
-Disciplina|20|0
-Pereza|7|1
+Felicidad|18|0
+Disciplina|14|0
+Pereza|17|1
 Estres|19|1
-Ansiedad|8|1
-Integrante 2|Enfermero|79|60|0
+Ansiedad|19|1
+Integrante 2|Profesor|86|75|0
 5
-Felicidad|20|0
-Disciplina|15|0
-Pereza|7|1
-Estres|11|1
-Ansiedad|14|1
-Integrante 3|Agrologo|63|74|0
+Felicidad|8|0
+Disciplina|7|0
+Pereza|13|1
+Estres|5|1
+Ansiedad|9|1
+Integrante 3|Programador|52|42|0
 5
-Felicidad|20|0
-Disciplina|18|0
-Pereza|8|1
-Estres|18|1
-Ansiedad|14|1
+Felicidad|9|0
+Disciplina|6|0
+Pereza|9|1
+Estres|19|1
+Ansiedad|20|1
 0
 0

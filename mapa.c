@@ -604,6 +604,7 @@ void asignarActores(struct mapa* mapa){
     }
 }
 
+//funcion prueba
 void mostrarActores(struct mapa* mapa){
     if(mapa==NULL){
         printf("No hay mundo disponible\n");
@@ -686,6 +687,7 @@ void asignarProyectos(struct mapa* mapa){
     }
 }
 
+//Funcion prueba
 void mostrarProyectos(struct mapa* mapa){
     if(mapa==NULL){
         printf("No hay mundo disponible\n");
